@@ -1,7 +1,7 @@
 # Online Booking & Appointment Reservation System
 **Online Booking & Appointment Reservation System** · Category: Web / App
 
-> Private client work — the source code is not public.
+> The source code is not published in this repository.
 
 ## Project overview
 Full booking platform with Stripe, SendGrid, and Twilio.
