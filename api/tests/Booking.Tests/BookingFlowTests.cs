@@ -23,6 +23,7 @@ public class BookingFlowTests : IDisposable
     private readonly SqliteConnection connection;
     private readonly BookingDbContext db;
     private readonly BookingService bookings;
+    private readonly NotificationService notifications;
     private readonly PaymentService payments;
     private readonly Service service;
     private readonly Staff staff;
@@ -38,7 +39,7 @@ public class BookingFlowTests : IDisposable
 
         var providers = new IPaymentProvider[] { new SimulatedPaymentProvider() };
         var senders = new INotificationSender[] { new LogNotificationSender(NullLogger<LogNotificationSender>.Instance) };
-        var notifications = new NotificationService(db, senders);
+        notifications = new NotificationService(db, senders);
         payments = new PaymentService(db, providers, notifications);
         bookings = new BookingService(db, payments, notifications);
 
@@ -144,5 +145,60 @@ public class BookingFlowTests : IDisposable
     {
         db.Dispose();
         connection.Dispose();
+    }
+
+    [Fact]
+    public async Task StripeCheckoutCreatesSessionReferenceWithoutMarkingPaid()
+    {
+        var handler = new StubHandler(new HttpResponseMessage(System.Net.HttpStatusCode.OK)
+        {
+            Content = new StringContent("{\"id\":\"cs_test_1\",\"url\":\"https://checkout.stripe.com/c/pay/cs_test_1\"}"),
+        });
+        var factory = new StubFactory(handler);
+        var config = new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string?> { ["STRIPE_SECRET_KEY"] = "sk_test_x" }).Build();
+        var stripe = new StripePaymentProvider(factory, config);
+        var stripePayments = new PaymentService(db, new IPaymentProvider[] { new SimulatedPaymentProvider(), stripe }, notifications);
+
+        var booking = await bookings.Create(customer.Id, new CreateBookingRequest(service.Id, staff.Id, NextSundayAt(12), null));
+        var result = await stripePayments.CreateBookingCheckout(booking.Id, customer.Id, "CUSTOMER");
+
+        Assert.Equal("cs_test_1", result.SessionId);
+        Assert.Equal("https://checkout.stripe.com/c/pay/cs_test_1", result.CheckoutUrl);
+        var payment = await db.Payments.AsNoTracking().FirstAsync(p => p.BookingId == booking.Id);
+        Assert.Equal(PaymentProvider.STRIPE, payment.Provider);
+        Assert.Equal("cs_test_1", payment.ProviderRef);
+        Assert.Equal(PaymentStatus.REQUIRES_PAYMENT, payment.Status);
+    }
+
+    [Fact]
+    public async Task StripeWebhookCompletionMarksPaidAndStoresPaymentIntent()
+    {
+        var booking = await bookings.Create(customer.Id, new CreateBookingRequest(service.Id, staff.Id, NextSundayAt(14), null));
+        var payment = await db.Payments.FirstAsync(p => p.BookingId == booking.Id);
+        payment.Provider = PaymentProvider.STRIPE;
+        payment.ProviderRef = "cs_test_2";
+        await db.SaveChangesAsync();
+
+        var done = await payments.CompleteStripeCheckout("cs_test_2", "pi_2");
+        Assert.NotNull(done);
+        Assert.Equal(PaymentStatus.PAID, done!.Status);
+        Assert.Equal("pi_2", done.ProviderRef);
+
+        var reloaded = await db.Bookings.AsNoTracking().FirstAsync(b => b.Id == booking.Id);
+        Assert.Equal(BookingStatus.CONFIRMED, reloaded.Status);
+
+        var again = await payments.CompleteStripeCheckout("cs_test_2", "pi_2");
+        Assert.Equal(PaymentStatus.PAID, again!.Status); // idempotent
+    }
+
+    private sealed class StubHandler(HttpResponseMessage response) : HttpMessageHandler
+    {
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken) =>
+            Task.FromResult(response);
+    }
+
+    private sealed class StubFactory(HttpMessageHandler handler) : IHttpClientFactory
+    {
+        public HttpClient CreateClient(string name) => new(handler, disposeHandler: false);
     }
 }

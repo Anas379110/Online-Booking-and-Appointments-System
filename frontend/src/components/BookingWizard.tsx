@@ -123,6 +123,11 @@ export default function BookingWizard({
           setMessage({kind: 'err', text: labels.error});
           return;
         }
+        const payData = (await pay.json().catch(() => ({}))) as {checkoutUrl?: string};
+        if (payData.checkoutUrl) {
+          window.location.assign(payData.checkoutUrl);
+          return;
+        }
         setDone({paid: true});
       } else {
         setDone({paid: false});

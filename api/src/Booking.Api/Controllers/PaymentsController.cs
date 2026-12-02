@@ -1,5 +1,6 @@
 using System.Security.Cryptography;
 using System.Text;
+using System.Linq;
 using System.Text.Json;
 using Booking.Api.Common;
 using Booking.Api.Data;
@@ -16,8 +17,13 @@ public class PaymentsController(BookingDbContext db, PaymentService payments, IC
 {
     [HttpPost("bookings/{bookingId}/pay")]
     [Authorize]
-    public async Task<IActionResult> Pay(string bookingId) =>
-        Ok(await payments.PayBooking(bookingId, CurrentUser.Id(HttpContext), CurrentUser.Role(HttpContext)));
+    public async Task<IActionResult> Pay(string bookingId)
+    {
+        var requested = Environment.GetEnvironmentVariable("PAYMENTS_PROVIDER")?.ToUpperInvariant() ?? "SIMULATED";
+        if (requested == "STRIPE" && !string.IsNullOrEmpty(config["STRIPE_SECRET_KEY"]))
+            return Ok(await payments.CreateBookingCheckout(bookingId, CurrentUser.Id(HttpContext), CurrentUser.Role(HttpContext)));
+        return Ok(await payments.PayBooking(bookingId, CurrentUser.Id(HttpContext), CurrentUser.Role(HttpContext)));
+    }
 
     public record RefundRequest(string? Reason);
 
@@ -42,10 +48,19 @@ public class PaymentsController(BookingDbContext db, PaymentService payments, IC
 
         using var reader = new StreamReader(Request.Body);
         var raw = await reader.ReadToEndAsync();
-        var signature = Request.Headers["X-Webhook-Signature"].ToString();
-        var expected = Convert.ToHexString(HMACSHA256.HashData(Encoding.UTF8.GetBytes(secret), Encoding.UTF8.GetBytes(raw))).ToLowerInvariant();
+
+        // Stripe-Signature: t=<unix>,v1=<hmac-sha256 hex of "{t}.{raw}">
+        var header = Request.Headers["Stripe-Signature"].ToString();
+        var parts = header.Split(',', StringSplitOptions.RemoveEmptyEntries)
+            .Select(p => p.Split('=', 2)).Where(p => p.Length == 2)
+            .ToDictionary(p => p[0].Trim(), p => p[1].Trim());
+        if (!parts.TryGetValue("t", out var ts) || !parts.TryGetValue("v1", out var v1))
+            return Unauthorized(new { error = "invalid signature" });
+        if (!long.TryParse(ts, out var unix) || Math.Abs(DateTimeOffset.UtcNow.ToUnixTimeSeconds() - unix) > 300)
+            return Unauthorized(new { error = "stale signature" });
+        var expected = Convert.ToHexString(HMACSHA256.HashData(Encoding.UTF8.GetBytes(secret), Encoding.UTF8.GetBytes($"{ts}.{raw}"))).ToLowerInvariant();
         if (!CryptographicOperations.FixedTimeEquals(
-                Encoding.UTF8.GetBytes(expected), Encoding.UTF8.GetBytes(signature.ToLowerInvariant())))
+                Encoding.UTF8.GetBytes(expected), Encoding.UTF8.GetBytes(v1.ToLowerInvariant())))
             return Unauthorized(new { error = "invalid signature" });
 
         using var doc = JsonDocument.Parse(raw);
@@ -65,18 +80,27 @@ public class PaymentsController(BookingDbContext db, PaymentService payments, IC
         {
             switch (type)
             {
-                case "charge.refunded":
-                    var bookingId = root.GetProperty("data").GetProperty("bookingId").GetString()!;
-                    await payments.Refund(bookingId, "provider refund");
+                case "checkout.session.completed":
+                    var session = root.GetProperty("data").GetProperty("object");
+                    if (session.GetProperty("payment_status").GetString() == "paid")
+                        await payments.CompleteStripeCheckout(
+                            session.GetProperty("id").GetString()!,
+                            session.TryGetProperty("payment_intent", out var pi) ? pi.GetString() : null);
                     break;
-                case "subscription.updated":
-                case "subscription.deleted":
-                    var membershipRef = root.GetProperty("data").GetProperty("providerRef").GetString()!;
+                case "charge.refunded":
+                    var charge = root.GetProperty("data").GetProperty("object");
+                    var intent = charge.TryGetProperty("payment_intent", out var cp) ? cp.GetString() : null;
+                    var refunded = await db.Payments.FirstOrDefaultAsync(p => p.ProviderRef == intent);
+                    if (refunded is not null) await payments.Refund(refunded.BookingId, "provider refund");
+                    break;
+                case "customer.subscription.updated":
+                case "customer.subscription.deleted":
+                    var membershipRef = root.GetProperty("data").GetProperty("object").GetProperty("id").GetString()!;
                     var membership = await db.CustomerMemberships.FirstOrDefaultAsync(m => m.ProviderRef == membershipRef);
                     if (membership is not null)
                     {
-                        membership.Status = type == "subscription.deleted" ? MembershipStatus.CANCELLED
-                            : root.GetProperty("data").GetProperty("status").GetString() == "past_due" ? MembershipStatus.PAST_DUE
+                        membership.Status = type == "customer.subscription.deleted" ? MembershipStatus.CANCELLED
+                            : root.GetProperty("data").GetProperty("object").GetProperty("status").GetString() == "past_due" ? MembershipStatus.PAST_DUE
                             : MembershipStatus.ACTIVE;
                         await db.SaveChangesAsync();
                     }
