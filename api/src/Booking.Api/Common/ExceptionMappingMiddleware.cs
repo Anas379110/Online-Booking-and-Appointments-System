@@ -4,7 +4,7 @@ using Booking.Api.Auth;
 
 namespace Booking.Api.Common;
 
-public class ExceptionMappingMiddleware(RequestDelegate next)
+public class ExceptionMappingMiddleware(RequestDelegate next, ILogger<ExceptionMappingMiddleware> logger)
 {
     public async Task Invoke(HttpContext context)
     {
@@ -14,11 +14,13 @@ public class ExceptionMappingMiddleware(RequestDelegate next)
         }
         catch (Exception ex)
         {
+            logger.LogError(ex, "unhandled api exception");
             var (code, message) = ex switch
             {
                 ConflictException c => (HttpStatusCode.Conflict, c.Message),
                 NotFoundException n => (HttpStatusCode.NotFound, n.Message),
                 UnauthorizedException => (HttpStatusCode.Unauthorized, "unauthorized"),
+                InvalidOperationException i => (HttpStatusCode.BadGateway, i.Message),
                 ForbiddenException => (HttpStatusCode.Forbidden, "forbidden"),
                 _ => (HttpStatusCode.InternalServerError, "internal error"),
             };

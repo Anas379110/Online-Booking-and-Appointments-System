@@ -20,7 +20,7 @@ public class StripePaymentProvider(IHttpClientFactory http, IConfiguration confi
 
     public async Task<(string SessionId, string CheckoutUrl)> CreateCheckoutSession(Payment payment, string successUrl, string cancelUrl)
     {
-        var key = config["STRIPE_SECRET_KEY"] ?? throw new InvalidOperationException("STRIPE_SECRET_KEY not configured");
+        var key = (config["STRIPE_SECRET_KEY"] ?? throw new InvalidOperationException("STRIPE_SECRET_KEY not configured")).Trim();
         var client = http.CreateClient("stripe");
         client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", key);
         var fields = new Dictionary<string, string>
@@ -37,14 +37,14 @@ public class StripePaymentProvider(IHttpClientFactory http, IConfiguration confi
         var res = await client.PostAsync("https://api.stripe.com/v1/checkout/sessions", new FormUrlEncodedContent(fields));
         var body = await res.Content.ReadAsStringAsync();
         if (!res.IsSuccessStatusCode)
-            throw new InvalidOperationException($"stripe checkout session failed with status {(int)res.StatusCode}");
+            throw new InvalidOperationException($"stripe checkout session failed with status {(int)res.StatusCode}: {body[..Math.Min(body.Length, 300)]}");
         using var doc = JsonDocument.Parse(body);
         return (doc.RootElement.GetProperty("id").GetString()!, doc.RootElement.GetProperty("url").GetString()!);
     }
 
     public async Task Refund(Payment payment)
     {
-        var key = config["STRIPE_SECRET_KEY"] ?? throw new InvalidOperationException("STRIPE_SECRET_KEY not configured");
+        var key = (config["STRIPE_SECRET_KEY"] ?? throw new InvalidOperationException("STRIPE_SECRET_KEY not configured")).Trim();
         if (string.IsNullOrEmpty(payment.ProviderRef))
             throw new InvalidOperationException("payment has no Stripe reference to refund");
         var client = http.CreateClient("stripe");
