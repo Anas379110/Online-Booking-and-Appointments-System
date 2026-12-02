@@ -7,7 +7,7 @@ export class HealthService {
   check() {
     return {
       status: 'ok',
-      service: 'brand-marketplace-backend',
+      service: 'booking-platform-backend',
       startedAt: this.startedAt.toISOString(),
       uptimeSeconds: Math.round((Date.now() - this.startedAt.getTime()) / 1000),
     };

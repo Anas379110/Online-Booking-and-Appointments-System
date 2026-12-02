@@ -90,7 +90,12 @@ describe('booking flow (e2e)', () => {
 
   afterAll(async () => {
     // Fixture staff/service are suite-owned; remove them here (teardown handles user rows).
+    // Bookings reference the staff row, so remove suite bookings first or the staff delete fails.
     if (prisma) {
+      const suiteBookings = await prisma.booking.findMany({where: {staffId}, select: {id: true}});
+      await prisma.payment.deleteMany({where: {bookingId: {in: suiteBookings.map((b) => b.id)}}});
+      await prisma.notification.deleteMany({where: {bookingId: {in: suiteBookings.map((b) => b.id)}}});
+      await prisma.booking.deleteMany({where: {staffId}});
       await prisma.timeOff.deleteMany({where: {staffId}});
       await prisma.workingHours.deleteMany({where: {staffId}});
       await prisma.staff.delete({where: {id: staffId}}).catch(() => undefined);
