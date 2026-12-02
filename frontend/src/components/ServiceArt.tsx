@@ -12,10 +12,10 @@ const TONE: Record<ArtKind, string> = {
 export function kindFor(slug: string): ArtKind {
   const s = slug.toLowerCase();
   if (/massage|stone|body/.test(s)) return 'stones';
-  if (/yoga|lotus|meditation|class/.test(s)) return 'lotus';
-  if (/hair|cut|barber|style/.test(s)) return 'scissors';
-  if (/facial|glow|skin|drop/.test(s)) return 'drop';
+  if (/hair|cut|barber|styl/.test(s)) return 'scissors';
+  if (/facial|glow|skin/.test(s)) return 'drop';
   if (/manicure|nail|hand|pedicure/.test(s)) return 'bottle';
+  if (/yoga|lotus|meditation/.test(s)) return 'lotus';
   return 'candle';
 }
 
