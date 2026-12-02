@@ -6,30 +6,31 @@ using System.Text.Json;
 namespace Booking.Api.Notifications;
 
 /// <summary>
-/// SendGrid email sender: activates when SENDGRID_API_KEY and
-/// SENDGRID_FROM are configured; the NotificationService falls back to the
-/// log sender otherwise. Free-tier SendGrid (100 emails/day) is sufficient
-/// for the demo venue.
+/// Resend email sender: activates when RESEND_API_KEY and
+/// RESEND_FROM are configured; the NotificationService falls back to the
+/// log sender otherwise. Free-tier Resend (100 emails/day) is sufficient
+/// for the demo venue. RESEND_FROM uses the shared onboarding@resend.dev
+/// sender until a domain is verified.
 /// </summary>
-public class SendGridNotificationSender(IHttpClientFactory http, IConfiguration config) : INotificationSender
+public class ResendNotificationSender(IHttpClientFactory http, IConfiguration config) : INotificationSender
 {
     public NotificationChannel Channel => NotificationChannel.EMAIL;
 
     public async Task Send(string rendered)
     {
-        var key = config["SENDGRID_API_KEY"] ?? throw new InvalidOperationException("SENDGRID_API_KEY not configured");
-        var from = config["SENDGRID_FROM"] ?? throw new InvalidOperationException("SENDGRID_FROM not configured");
+        var key = config["RESEND_API_KEY"] ?? throw new InvalidOperationException("RESEND_API_KEY not configured");
+        var from = config["RESEND_FROM"] ?? throw new InvalidOperationException("RESEND_FROM not configured");
         var to = config["NOTIFICATIONS_INBOX"] ?? from; // demo: all mail to the venue inbox, never to fictional customers
-        var client = http.CreateClient("sendgrid");
+        var client = http.CreateClient("resend");
         client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", key);
         var body = JsonSerializer.Serialize(new
         {
-            personalizations = new[] { new { to = new[] { new { email = to } } } },
-            from = new { email = from },
+            from,
+            to = new[] { to },
             subject = "Rimal Studio booking notification",
-            content = new[] { new { type = "text/plain", value = rendered } },
+            text = rendered,
         });
-        var res = await client.PostAsync("https://api.sendgrid.com/v3/mail/send",
+        var res = await client.PostAsync("https://api.resend.com/emails",
             new StringContent(body, Encoding.UTF8, "application/json"));
         res.EnsureSuccessStatusCode();
     }

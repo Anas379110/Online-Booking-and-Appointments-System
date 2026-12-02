@@ -65,7 +65,7 @@ builder.Services.AddScoped<IPaymentProvider, SimulatedPaymentProvider>();
 builder.Services.AddScoped<IPaymentProvider, Booking.Api.Payments.StripePaymentProvider>();
 builder.Services.AddScoped<PaymentService>();
 builder.Services.AddScoped<INotificationSender, LogNotificationSender>();
-builder.Services.AddScoped<INotificationSender, Booking.Api.Notifications.SendGridNotificationSender>();
+builder.Services.AddScoped<INotificationSender, Booking.Api.Notifications.ResendNotificationSender>();
 builder.Services.AddScoped<INotificationSender, Booking.Api.Notifications.TwilioNotificationSender>();
 builder.Services.AddScoped<NotificationService>();
 

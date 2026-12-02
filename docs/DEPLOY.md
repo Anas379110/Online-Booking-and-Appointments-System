@@ -32,7 +32,7 @@ otherwise.
 | `PAYMENTS_PROVIDER` | blueprint | `STRIPE` (falls back to `SIMULATED` without a key) |
 | `STRIPE_SECRET_KEY` | dashboard (secret) | test key, vault entry "Stripe test API keys (booking-platform)" |
 | `PAYMENTS_WEBHOOK_SECRET` | dashboard (secret) | Stripe webhook signing secret |
-| `SENDGRID_API_KEY` / `SENDGRID_FROM` | dashboard (secret) / blueprint | email notifications |
+| `RESEND_API_KEY` / `RESEND_FROM` | dashboard (secret) / blueprint | email notifications |
 | `TWILIO_ACCOUNT_SID` / `TWILIO_AUTH_TOKEN` / `TWILIO_FROM` | dashboard (secret) | SMS notifications |
 | `NOTIFICATIONS_INBOX` / `TWILIO_TO` | dashboard | demo notification targets |
 | `ADMIN_EMAIL` / `ADMIN_PASSWORD` | dashboard (secret) | seeded admin; never published |
