@@ -1,0 +1,44 @@
+# Render blueprint for the booking platform API (free plan, Docker).
+# Secrets are set in the Render dashboard (sync: false) — never commit values.
+services:
+  - type: web
+    name: booking-api
+    runtime: docker
+    rootDir: api
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /api/v1/health
+    envVars:
+      # startup behavior
+      - key: APPLY_MIGRATIONS
+        value: "true"
+      - key: SEED_DEMO_DATA
+        value: "true"
+      - key: PAYMENTS_PROVIDER
+        value: STRIPE
+      # non-secret config
+      - key: FRONTEND_ORIGIN
+        value: https://booking-platform-demo.onrender.com
+      - key: SENDGRID_FROM
+        value: bookings@example.com
+      # secrets — set in the Render dashboard, values live in the vault
+      - key: ConnectionStrings__DefaultConnection
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: STRIPE_SECRET_KEY
+        sync: false
+      - key: PAYMENTS_WEBHOOK_SECRET
+        sync: false
+      - key: SENDGRID_API_KEY
+        sync: false
+      - key: TWILIO_ACCOUNT_SID
+        sync: false
+      - key: TWILIO_AUTH_TOKEN
+        sync: false
+      - key: TWILIO_FROM
+        sync: false
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
