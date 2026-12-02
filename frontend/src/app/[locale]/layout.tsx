@@ -41,8 +41,8 @@ export default async function LocaleLayout({
               </Link>
               <nav className="flex items-center gap-2.5 sm:gap-6 text-[13px] sm:text-sm font-bold">
                 <Link href="/" className="hidden sm:inline hover:text-souk-sand transition-colors">{t('nav.home')}</Link>
-                <Link href="/book" className="whitespace-nowrap hover:text-souk-sand transition-colors">{t('nav.book')}</Link>
-                <Link href="/memberships" className="whitespace-nowrap hover:text-souk-sand transition-colors">{t('nav.memberships')}</Link>
+                <Link href="/book" className="hidden sm:inline whitespace-nowrap hover:text-souk-sand transition-colors">{t('nav.book')}</Link>
+                <Link href="/memberships" className="hidden sm:inline whitespace-nowrap hover:text-souk-sand transition-colors">{t('nav.memberships')}</Link>
                 {user?.role === 'ADMIN' && (
                   <Link href="/admin" className="hover:text-souk-sand transition-colors">
                     {t('nav.admin')}

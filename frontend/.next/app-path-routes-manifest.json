@@ -1,4 +1,5 @@
 {
+  "/_not-found/page": "/_not-found",
   "/api/admin/bookings/[id]/status/route": "/api/admin/bookings/[id]/status",
   "/api/auth/login/route": "/api/auth/login",
   "/api/auth/logout/route": "/api/auth/logout",
@@ -10,12 +11,11 @@
   "/api/memberships/[id]/cancel/route": "/api/memberships/[id]/cancel",
   "/api/memberships/subscribe/route": "/api/memberships/subscribe",
   "/manifest.webmanifest/route": "/manifest.webmanifest",
-  "/_not-found/page": "/_not-found",
   "/[locale]/page": "/[locale]",
   "/[locale]/book/page": "/[locale]/book",
   "/[locale]/login/page": "/[locale]/login",
   "/[locale]/memberships/page": "/[locale]/memberships",
+  "/[locale]/register/page": "/[locale]/register",
   "/[locale]/admin/page": "/[locale]/admin",
-  "/[locale]/bookings/page": "/[locale]/bookings",
-  "/[locale]/register/page": "/[locale]/register"
+  "/[locale]/bookings/page": "/[locale]/bookings"
 }

@@ -1,4 +1,5 @@
 {
+  "/_not-found/page": "app/_not-found/page.js",
   "/api/admin/bookings/[id]/status/route": "app/api/admin/bookings/[id]/status/route.js",
   "/api/auth/login/route": "app/api/auth/login/route.js",
   "/api/auth/logout/route": "app/api/auth/logout/route.js",
@@ -10,12 +11,11 @@
   "/api/memberships/[id]/cancel/route": "app/api/memberships/[id]/cancel/route.js",
   "/api/memberships/subscribe/route": "app/api/memberships/subscribe/route.js",
   "/manifest.webmanifest/route": "app/manifest.webmanifest/route.js",
-  "/_not-found/page": "app/_not-found/page.js",
   "/[locale]/page": "app/[locale]/page.js",
   "/[locale]/book/page": "app/[locale]/book/page.js",
   "/[locale]/login/page": "app/[locale]/login/page.js",
   "/[locale]/memberships/page": "app/[locale]/memberships/page.js",
+  "/[locale]/register/page": "app/[locale]/register/page.js",
   "/[locale]/admin/page": "app/[locale]/admin/page.js",
-  "/[locale]/bookings/page": "app/[locale]/bookings/page.js",
-  "/[locale]/register/page": "app/[locale]/register/page.js"
+  "/[locale]/bookings/page": "app/[locale]/bookings/page.js"
 }
