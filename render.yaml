@@ -44,3 +44,17 @@ services:
         sync: false
       - key: ADMIN_PASSWORD
         sync: false
+
+  # Next.js frontend (SSR web service, free plan). The browser talks only
+  # to this app; it proxies to the API server-side via BOOKING_API_URL.
+  - type: web
+    name: booking-web
+    runtime: node
+    rootDir: frontend
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /en
+    envVars:
+      - key: BOOKING_API_URL
+        value: https://booking-api-4dkv.onrender.com/api/v1
