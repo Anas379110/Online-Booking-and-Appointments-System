@@ -100,7 +100,8 @@
     "subscribe": "اشترك",
     "cancel": "إلغاء العضوية",
     "active": "نشطة",
-    "loginRequired": "سجل الدخول للاشتراك"
+    "loginRequired": "سجل الدخول للاشتراك",
+    "perYear": "في السنة"
   },
   "auth": {
     "loginTitle": "أهلا بعودتك",

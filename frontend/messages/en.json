@@ -100,7 +100,8 @@
     "subscribe": "Subscribe",
     "cancel": "Cancel membership",
     "active": "Active",
-    "loginRequired": "Sign in to subscribe"
+    "loginRequired": "Sign in to subscribe",
+    "perYear": "per year"
   },
   "auth": {
     "loginTitle": "Welcome back",
