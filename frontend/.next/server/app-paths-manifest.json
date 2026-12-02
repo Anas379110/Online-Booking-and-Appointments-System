@@ -15,7 +15,7 @@
   "/[locale]/book/page": "app/[locale]/book/page.js",
   "/[locale]/login/page": "app/[locale]/login/page.js",
   "/[locale]/memberships/page": "app/[locale]/memberships/page.js",
-  "/[locale]/register/page": "app/[locale]/register/page.js",
   "/[locale]/admin/page": "app/[locale]/admin/page.js",
-  "/[locale]/bookings/page": "app/[locale]/bookings/page.js"
+  "/[locale]/bookings/page": "app/[locale]/bookings/page.js",
+  "/[locale]/register/page": "app/[locale]/register/page.js"
 }

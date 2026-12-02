@@ -15,7 +15,7 @@
   "/[locale]/book/page": "/[locale]/book",
   "/[locale]/login/page": "/[locale]/login",
   "/[locale]/memberships/page": "/[locale]/memberships",
-  "/[locale]/register/page": "/[locale]/register",
   "/[locale]/admin/page": "/[locale]/admin",
-  "/[locale]/bookings/page": "/[locale]/bookings"
+  "/[locale]/bookings/page": "/[locale]/bookings",
+  "/[locale]/register/page": "/[locale]/register"
 }
