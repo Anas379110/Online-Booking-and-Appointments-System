@@ -14,6 +14,7 @@ export default async function LoginPage({params}: {params: Promise<{locale: stri
           locale={locale}
           mode="login"
           labels={{
+            brand: t('brand'),
             title: t('auth.loginTitle'),
             subtitle: t('auth.loginSubtitle'),
             submit: t('auth.submitLogin'),
