@@ -6,7 +6,7 @@ namespace Booking.Api.Notifications;
 /// <summary>
 /// Notification dispatch behind a provider-agnostic surface, mirroring the
 /// payments adapter. The log sender renders the template into the record and
-/// the application log; SendGrid (email) and Twilio (SMS) senders implement
+/// the application log; Resend (email) and Twilio (SMS) senders implement
 /// the same surface once keys are configured.
 /// </summary>
 public interface INotificationSender
