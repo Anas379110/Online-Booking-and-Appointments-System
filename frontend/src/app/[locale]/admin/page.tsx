@@ -79,7 +79,7 @@ export default async function AdminPage({params}: {params: Promise<{locale: stri
             ))}
           </div>
         ) : (
-          <EmptyState title={t('bookings.empty')} hint="" />
+          <EmptyState title={t('admin.emptyBookings')} hint="" />
         )}
       </section>
     </div>

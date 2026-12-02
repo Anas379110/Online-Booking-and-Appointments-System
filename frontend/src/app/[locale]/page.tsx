@@ -10,7 +10,7 @@ export default async function HomePage({params}: {params: Promise<{locale: strin
   const t = await getTranslations({locale});
   const [services, staff] = await Promise.all([api.services(), api.staff()]);
   const name = (item: {name: string; nameAr: string}) => (locale === 'ar' ? item.nameAr : item.name);
-  const text = (item: {description: string; descriptionAr: string}) => (locale === 'ar' ? item.descriptionAr : item.description);
+  const text = (item: {description: string; descriptionAr: string}) => (locale === 'ar' ? item.descriptionAr : item.description).replace(/\.$/, '');
   const featured = (services ?? []).slice(0, 3);
 
   return (

@@ -133,7 +133,8 @@
     "complete": "Complete",
     "noShow": "No-show",
     "cancel": "Cancel",
-    "forbidden": "This area is for studio admins only"
+    "forbidden": "This area is for studio admins only",
+    "emptyBookings": "No bookings yet"
   },
   "status": {
     "PENDING": "Pending",

@@ -108,12 +108,26 @@
       "static/chunks/707-52d9dd61764f2ece.js",
       "static/chunks/app/[locale]/page-95834f79e833157c.js"
     ],
+    "/[locale]/bookings/page": [
+      "static/chunks/webpack-e1a9c1e2976e1b7d.js",
+      "static/chunks/4bd1b696-c023c6e3521b1417.js",
+      "static/chunks/255-73938ce8a8eac1ad.js",
+      "static/chunks/main-app-e13daabb8a699d92.js",
+      "static/chunks/app/[locale]/bookings/page-204f5f94d00d2c46.js"
+    ],
     "/[locale]/book/page": [
       "static/chunks/webpack-e1a9c1e2976e1b7d.js",
       "static/chunks/4bd1b696-c023c6e3521b1417.js",
       "static/chunks/255-73938ce8a8eac1ad.js",
       "static/chunks/main-app-e13daabb8a699d92.js",
       "static/chunks/app/[locale]/book/page-43225a3c492386e0.js"
+    ],
+    "/[locale]/register/page": [
+      "static/chunks/webpack-e1a9c1e2976e1b7d.js",
+      "static/chunks/4bd1b696-c023c6e3521b1417.js",
+      "static/chunks/255-73938ce8a8eac1ad.js",
+      "static/chunks/main-app-e13daabb8a699d92.js",
+      "static/chunks/app/[locale]/register/page-ee407953168ed06c.js"
     ],
     "/[locale]/login/page": [
       "static/chunks/webpack-e1a9c1e2976e1b7d.js",
@@ -129,26 +143,12 @@
       "static/chunks/main-app-e13daabb8a699d92.js",
       "static/chunks/app/[locale]/memberships/page-e46497b4a3faeafe.js"
     ],
-    "/[locale]/register/page": [
-      "static/chunks/webpack-e1a9c1e2976e1b7d.js",
-      "static/chunks/4bd1b696-c023c6e3521b1417.js",
-      "static/chunks/255-73938ce8a8eac1ad.js",
-      "static/chunks/main-app-e13daabb8a699d92.js",
-      "static/chunks/app/[locale]/register/page-ee407953168ed06c.js"
-    ],
     "/[locale]/admin/page": [
       "static/chunks/webpack-e1a9c1e2976e1b7d.js",
       "static/chunks/4bd1b696-c023c6e3521b1417.js",
       "static/chunks/255-73938ce8a8eac1ad.js",
       "static/chunks/main-app-e13daabb8a699d92.js",
       "static/chunks/app/[locale]/admin/page-91be38274348bc38.js"
-    ],
-    "/[locale]/bookings/page": [
-      "static/chunks/webpack-e1a9c1e2976e1b7d.js",
-      "static/chunks/4bd1b696-c023c6e3521b1417.js",
-      "static/chunks/255-73938ce8a8eac1ad.js",
-      "static/chunks/main-app-e13daabb8a699d92.js",
-      "static/chunks/app/[locale]/bookings/page-204f5f94d00d2c46.js"
     ]
   }
 }
