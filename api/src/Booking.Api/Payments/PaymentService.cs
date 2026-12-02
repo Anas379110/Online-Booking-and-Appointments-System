@@ -26,6 +26,8 @@ public class SimulatedPaymentProvider : IPaymentProvider
     public Task Refund(Payment payment) => Task.CompletedTask;
 }
 
+public record CheckoutResult(string SessionId, string CheckoutUrl);
+
 public class PaymentService(BookingDbContext db, IEnumerable<IPaymentProvider> providers, Notifications.NotificationService notifications)
 {
     private IPaymentProvider Active()
@@ -51,6 +53,53 @@ public class PaymentService(BookingDbContext db, IEnumerable<IPaymentProvider> p
         payment.Status = PaymentStatus.PAID;
         payment.Provider = provider.Kind;
         payment.ProviderRef = reference;
+        payment.UpdatedAt = DateTime.UtcNow;
+        payment.Booking.Status = BookingStatus.CONFIRMED;
+        await db.SaveChangesAsync();
+        await notifications.Send(payment.Booking.CustomerId, NotificationChannel.EMAIL, "booking.confirmed",
+            new { bookingId = payment.BookingId, service = payment.Booking.Service.Name, startsAt = payment.Booking.StartsAt }, payment.BookingId);
+        return payment;
+    }
+
+    /// <summary>
+    /// Starts a Stripe Checkout Session for a payable booking and records the
+    /// session id as the provider reference. Payment completes asynchronously
+    /// through the signed webhook (checkout.session.completed).
+    /// </summary>
+    public async Task<CheckoutResult> CreateBookingCheckout(string bookingId, string userId, string userRole)
+    {
+        var payment = await db.Payments.Include(p => p.Booking).ThenInclude(b => b.Service)
+            .FirstOrDefaultAsync(p => p.BookingId == bookingId)
+            ?? throw new NotFoundException("payment not found");
+        if (payment.Booking.CustomerId != userId && userRole != "ADMIN") throw new ForbiddenException();
+        if (payment.Status != PaymentStatus.REQUIRES_PAYMENT)
+            throw new ConflictException($"payment cannot be charged from status {payment.Status}");
+
+        var stripe = providers.OfType<StripePaymentProvider>().FirstOrDefault()
+            ?? throw new InvalidOperationException("stripe provider not registered");
+        var origin = (Environment.GetEnvironmentVariable("FRONTEND_ORIGIN") ?? "http://localhost:3000").TrimEnd('/');
+        var (sessionId, checkoutUrl) = await stripe.CreateCheckoutSession(
+            payment, $"{origin}/bookings?paid=1", $"{origin}/book?cancelled=1");
+        payment.Provider = PaymentProvider.STRIPE;
+        payment.ProviderRef = sessionId;
+        payment.UpdatedAt = DateTime.UtcNow;
+        await db.SaveChangesAsync();
+        return new CheckoutResult(sessionId, checkoutUrl);
+    }
+
+    /// <summary>
+    /// Confirms a Checkout Session payment from the signed webhook. Idempotent:
+    /// an already-paid payment is returned unchanged. Stores the payment intent
+    /// as the provider reference so dashboard refunds resolve.
+    /// </summary>
+    public async Task<Payment?> CompleteStripeCheckout(string sessionId, string? paymentIntent)
+    {
+        var payment = await db.Payments.Include(p => p.Booking).ThenInclude(b => b.Service)
+            .FirstOrDefaultAsync(p => p.Provider == PaymentProvider.STRIPE &&
+                (p.ProviderRef == sessionId || (paymentIntent != null && p.ProviderRef == paymentIntent)));
+        if (payment is null || payment.Status == PaymentStatus.PAID) return payment;
+        payment.Status = PaymentStatus.PAID;
+        if (!string.IsNullOrEmpty(paymentIntent)) payment.ProviderRef = paymentIntent;
         payment.UpdatedAt = DateTime.UtcNow;
         payment.Booking.Status = BookingStatus.CONFIRMED;
         await db.SaveChangesAsync();
