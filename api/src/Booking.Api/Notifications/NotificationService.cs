@@ -35,9 +35,16 @@ public class NotificationService(BookingDbContext db, IEnumerable<INotificationS
         string? error = null;
         try
         {
-            var sender = senders.FirstOrDefault(s => s.Channel == channel);
-            if (sender is null) throw new InvalidOperationException($"no sender for channel {channel}");
-            await sender.Send(rendered);
+            // Prefer a configured real sender; an unconfigured one throws
+            // InvalidOperationException and we fall back to the log sender,
+            // so a missing key degrades to logging instead of failing the booking.
+            var candidates = senders.Where(s => s.Channel == channel)
+                .OrderBy(s => s is LogNotificationSender ? 1 : 0);
+            foreach (var sender in candidates)
+            {
+                try { await sender.Send(rendered); break; }
+                catch (InvalidOperationException) when (sender is not LogNotificationSender) { }
+            }
         }
         catch (Exception ex)
         {

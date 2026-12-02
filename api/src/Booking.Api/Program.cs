@@ -60,9 +60,13 @@ builder.Services.AddCors(options => options.AddDefaultPolicy(policy =>
 
 builder.Services.AddScoped<AuthService>();
 builder.Services.AddScoped<Booking.Api.Bookings.BookingService>();
+builder.Services.AddHttpClient();
 builder.Services.AddScoped<IPaymentProvider, SimulatedPaymentProvider>();
+builder.Services.AddScoped<IPaymentProvider, Booking.Api.Payments.StripePaymentProvider>();
 builder.Services.AddScoped<PaymentService>();
 builder.Services.AddScoped<INotificationSender, LogNotificationSender>();
+builder.Services.AddScoped<INotificationSender, Booking.Api.Notifications.SendGridNotificationSender>();
+builder.Services.AddScoped<INotificationSender, Booking.Api.Notifications.TwilioNotificationSender>();
 builder.Services.AddScoped<NotificationService>();
 
 var app = builder.Build();
