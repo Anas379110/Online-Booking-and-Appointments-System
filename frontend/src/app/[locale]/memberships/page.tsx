@@ -53,7 +53,7 @@ export default async function MembershipsPage({params}: {params: Promise<{locale
                 <h2 className="text-2xl font-extrabold">{locale === 'ar' ? plan.nameAr : plan.name}</h2>
                 <p className="text-3xl font-black text-souk-emerald">
                   {formatPrice(plan.priceCents, locale)}
-                  <span className="text-base text-souk-ink/50 font-bold"> / {t('memberships.perMonth')}</span>
+                  <span className="text-base text-souk-ink/50 font-bold"> / {plan.interval === 'YEAR' ? t('memberships.perYear') : t('memberships.perMonth')}</span>
                 </p>
                 <div className="flex-1" />
                 {!activeMembership && (
