@@ -20,7 +20,9 @@ services:
       - key: FRONTEND_ORIGIN
         value: https://booking-platform-demo.onrender.com
       - key: RESEND_FROM
-        value: bookings@example.com
+        value: onboarding@resend.dev
+      - key: NOTIFICATIONS_INBOX
+        value: anas434qsameer@gmail.com
       # secrets — set in the Render dashboard, values live in the vault
       - key: ConnectionStrings__DefaultConnection
         sync: false
