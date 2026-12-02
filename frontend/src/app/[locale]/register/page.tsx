@@ -14,6 +14,7 @@ export default async function RegisterPage({params}: {params: Promise<{locale: s
           locale={locale}
           mode="register"
           labels={{
+            brand: t('brand'),
             title: t('auth.registerTitle'),
             subtitle: t('auth.registerSubtitle'),
             submit: t('auth.submitRegister'),

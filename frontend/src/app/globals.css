@@ -7,10 +7,31 @@
   --color-souk-emerald-deep: #084238;
   --color-souk-amber: #c98a2d;
   --color-souk-ink: #1c2422;
+  --color-souk-rose: #f4e6de;
+  --color-souk-sage: #e4ede5;
+  --color-souk-sky: #e0ebee;
+  --color-souk-lilac: #eae4f1;
+  --color-souk-honey: #f4ecd4;
   --font-souk: var(--font-cairo), system-ui, sans-serif;
+  --shadow-card: 0 10px 40px rgba(28, 36, 34, 0.07);
+  --shadow-lift: 0 24px 60px -20px rgba(13, 92, 77, 0.35);
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--color-souk-ivory);
   color: var(--color-souk-ink);
+}
+
+::selection {
+  background: var(--color-souk-amber);
+  color: var(--color-souk-ink);
+}
+
+input[type='date']::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: 0.55;
 }

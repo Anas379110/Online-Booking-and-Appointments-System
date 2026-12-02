@@ -13,7 +13,13 @@ export default async function BookPage({params}: {params: Promise<{locale: strin
 
   return (
     <div className="max-w-6xl mx-auto px-4 py-16 space-y-10">
-      <h1 className="text-4xl font-extrabold">{t('booking.title')}</h1>
+      <div className="space-y-3">
+        <h1 className="flex items-center gap-3 text-3xl sm:text-4xl font-black">
+          <span aria-hidden className="inline-block w-2 h-9 rounded-full bg-souk-amber" />
+          {t('booking.title')}
+        </h1>
+        <p className="text-souk-ink/60 font-semibold ps-5">{t('booking.subtitle')}</p>
+      </div>
       <Suspense>
         <BookingWizard
           locale={locale}
@@ -33,11 +39,15 @@ export default async function BookPage({params}: {params: Promise<{locale: strin
             loginRequired: t('booking.loginRequired'),
             success: t('booking.success'),
             successPaid: t('booking.successPaid'),
+            successTitle: t('booking.successTitle'),
+            viewBookings: t('booking.viewBookings'),
+            bookAnother: t('booking.bookAnother'),
             conflict: t('booking.conflict'),
             error: t('booking.error'),
             summary: t('booking.summary'),
             minutes: t('services.minutes'),
             free: t('services.free'),
+            steps: t.raw('booking.steps') as string[],
           }}
         />
       </Suspense>

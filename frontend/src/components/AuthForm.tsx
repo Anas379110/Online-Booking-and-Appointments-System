@@ -20,6 +20,7 @@ export default function AuthForm({
   labels: {
     title: string;
     subtitle: string;
+    brand: string;
     submit: string;
     switchPrompt: string;
     switchAction: string;
@@ -67,9 +68,14 @@ export default function AuthForm({
 
   return (
     <div className="w-full max-w-md space-y-6">
-      <div className="bg-white rounded-3xl ring-1 ring-souk-sand/70 shadow-[0_20px_60px_-20px_rgba(13,92,77,0.3)] p-8 space-y-6">
+      <div className="bg-white rounded-[2rem] ring-1 ring-souk-sand/70 shadow-lift overflow-hidden">
+        <div className="bg-souk-emerald px-8 py-5 flex items-center gap-3">
+          <span aria-hidden className="w-2.5 h-2.5 rounded-full bg-souk-amber" />
+          <span className="text-souk-ivory font-extrabold tracking-wide text-sm">{labels.brand}</span>
+        </div>
+        <div className="p-8 space-y-6">
         <div className="space-y-2 text-center">
-          <h1 className="text-3xl font-extrabold">{labels.title}</h1>
+          <h1 className="text-3xl font-black">{labels.title}</h1>
           <p className="text-souk-ink/60 font-semibold">{labels.subtitle}</p>
         </div>
         <form onSubmit={submit} className="space-y-4">
@@ -122,6 +128,7 @@ export default function AuthForm({
             {labels.switchAction}
           </a>
         </p>
+        </div>
       </div>
 
       {labels.demo.accounts.length > 0 && (

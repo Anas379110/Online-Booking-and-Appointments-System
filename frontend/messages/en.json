@@ -14,19 +14,36 @@
     "title": "Calm starts with a booked hour",
     "subtitle": "Massage, skin care and yoga at Rimal Studio, reserved in a few steps",
     "cta": "Book a visit",
-    "trust": ["Real-time availability", "Instant confirmation", "Free cancellation"]
+    "trust": [
+      "Real-time availability",
+      "Instant confirmation",
+      "Free cancellation"
+    ],
+    "eyebrow": "Rimal wellness studio"
   },
   "sections": {
     "services": "Our services",
     "team": "The team",
     "plans": "Memberships",
-    "how": "How it works"
+    "how": "How it works",
+    "servicesSubtitle": "Treatments by certified specialists, priced clearly",
+    "howSubtitle": "Three steps and the hour is yours",
+    "teamSubtitle": "The people who take care of you"
   },
   "how": {
     "steps": [
-      {"title": "Choose a service", "text": "Pick the treatment and the specialist that suit you"},
-      {"title": "Pick a time", "text": "See live availability and choose the hour that fits"},
-      {"title": "Arrive and relax", "text": "We confirm instantly and remind you before the visit"}
+      {
+        "title": "Choose a service",
+        "text": "Pick the treatment and the specialist that suit you"
+      },
+      {
+        "title": "Pick a time",
+        "text": "See live availability and choose the hour that fits"
+      },
+      {
+        "title": "Arrive and relax",
+        "text": "We confirm instantly and remind you before the visit"
+      }
     ]
   },
   "services": {
@@ -36,7 +53,9 @@
     "currency": "USD",
     "empty": "No services available right now"
   },
-  "team": {"empty": "Team profiles are being prepared"},
+  "team": {
+    "empty": "Team profiles are being prepared"
+  },
   "booking": {
     "title": "Book a visit",
     "chooseService": "Choose a service",
@@ -53,14 +72,25 @@
     "successPaid": "Payment received, your visit is confirmed",
     "conflict": "That time was just taken, please choose another",
     "error": "Something went wrong, please try again",
-    "summary": "Your selection"
+    "summary": "Your selection",
+    "subtitle": "Four quick steps, instant confirmation",
+    "successTitle": "All set",
+    "viewBookings": "View my bookings",
+    "bookAnother": "Book another visit",
+    "steps": [
+      "Service",
+      "Specialist",
+      "Day",
+      "Time"
+    ]
   },
   "bookings": {
     "title": "My bookings",
     "empty": "You have no bookings yet",
     "cancel": "Cancel booking",
     "cancelled": "Cancelled",
-    "loginRequired": "Sign in to see your bookings"
+    "loginRequired": "Sign in to see your bookings",
+    "subtitle": "Every visit you have with us, in one place"
   },
   "memberships": {
     "title": "Memberships",
@@ -116,5 +146,9 @@
     "rights": "Rimal Studio",
     "note": "Wellness and care by appointment",
     "aboutText": "A quiet place for massage, skin care and yoga, booked online in moments"
+  },
+  "cta": {
+    "title": "Ready for your quiet hour?",
+    "text": "Pick a treatment, choose your specialist and arrive to everything prepared"
   }
 }

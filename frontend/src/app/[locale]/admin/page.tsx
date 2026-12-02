@@ -1,10 +1,21 @@
 import {getTranslations} from 'next-intl/server';
 import AdminBookingActions from '../../../components/AdminBookingActions';
 import EmptyState from '../../../components/EmptyState';
+import SectionHeading from '../../../components/SectionHeading';
 import {api, formatDate, formatPrice, formatTime} from '../../../lib/api';
 import {currentUser} from '../../../lib/session';
 
 export const dynamic = 'force-dynamic';
+
+const STATUS_STYLE: Record<string, string> = {
+  PENDING: 'bg-souk-honey text-souk-ink ring-1 ring-souk-amber/40',
+  CONFIRMED: 'bg-souk-sage text-souk-emerald-deep ring-1 ring-souk-emerald/30',
+  CANCELLED: 'bg-red-50 text-red-700 ring-1 ring-red-200',
+  COMPLETED: 'bg-souk-sand/70 text-souk-ink ring-1 ring-souk-sand',
+  NO_SHOW: 'bg-red-50 text-red-700 ring-1 ring-red-200',
+};
+
+const STAT_TONES = ['bg-souk-honey', 'bg-souk-sage', 'bg-souk-rose', 'bg-souk-sky', 'bg-souk-lilac', 'bg-souk-sand/70'];
 
 export default async function AdminPage({params}: {params: Promise<{locale: string}>}) {
   const {locale} = await params;
@@ -30,22 +41,23 @@ export default async function AdminPage({params}: {params: Promise<{locale: stri
 
   return (
     <div className="max-w-6xl mx-auto px-4 py-16 space-y-12">
-      <h1 className="text-4xl font-extrabold">{t('admin.title')}</h1>
+      <SectionHeading title={t('admin.title')} />
       <div className="grid gap-4 grid-cols-2 sm:grid-cols-3 lg:grid-cols-6">
-        {stats.map((stat) => (
-          <div key={stat.label} className="bg-white rounded-3xl p-6 shadow-[0_10px_40px_rgba(28,36,34,0.07)] space-y-2">
+        {stats.map((stat, index) => (
+          <div key={stat.label} className="bg-white rounded-3xl p-5 shadow-card space-y-3">
+            <span aria-hidden className={`inline-block h-2.5 w-8 rounded-full ${STAT_TONES[index % STAT_TONES.length]}`} />
+            <p className="text-2xl font-black text-souk-emerald">{stat.value}</p>
             <p className="text-sm font-bold text-souk-ink/50">{stat.label}</p>
-            <p className="text-2xl font-extrabold text-souk-emerald">{stat.value}</p>
           </div>
         ))}
       </div>
 
       <section className="space-y-6">
-        <h2 className="text-2xl font-extrabold">{t('admin.bookings')}</h2>
+        <SectionHeading title={t('admin.bookings')} />
         {bookings && bookings.length > 0 ? (
           <div className="space-y-4">
             {bookings.map((booking) => (
-              <div key={booking.id} className="bg-white rounded-3xl p-6 shadow-[0_10px_40px_rgba(28,36,34,0.07)] flex flex-wrap items-center gap-4 justify-between">
+              <div key={booking.id} className="bg-white rounded-[2rem] p-6 shadow-card flex flex-wrap items-center gap-4 justify-between">
                 <div className="space-y-1">
                   <p className="font-extrabold">{locale === 'ar' ? booking.service.nameAr : booking.service.name}</p>
                   <p className="text-souk-ink/60 font-semibold text-sm">
@@ -54,7 +66,9 @@ export default async function AdminPage({params}: {params: Promise<{locale: stri
                   </p>
                 </div>
                 <div className="flex items-center gap-4">
-                  <span className="rounded-full bg-souk-sand px-4 py-2 text-sm font-extrabold">{t(`status.${booking.status}`)}</span>
+                  <span className={`rounded-full px-4 py-2 text-sm font-extrabold ${STATUS_STYLE[booking.status] ?? 'bg-souk-sand'}`}>
+                    {t(`status.${booking.status}`)}
+                  </span>
                   <AdminBookingActions
                     bookingId={booking.id}
                     status={booking.status}
