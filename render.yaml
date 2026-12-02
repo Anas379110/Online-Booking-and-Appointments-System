@@ -18,7 +18,7 @@ services:
         value: STRIPE
       # non-secret config
       - key: FRONTEND_ORIGIN
-        value: https://booking-platform-demo.onrender.com
+        value: https://booking-web-nza4.onrender.com
       - key: RESEND_FROM
         value: onboarding@resend.dev
       - key: NOTIFICATIONS_INBOX
