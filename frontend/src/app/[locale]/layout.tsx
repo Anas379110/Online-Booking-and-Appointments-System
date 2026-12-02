@@ -33,16 +33,16 @@ export default async function LocaleLayout({
       <body className={`${cairo.variable} font-souk min-h-screen flex flex-col antialiased`}>
         <NextIntlClientProvider messages={messages}>
           <header className="bg-souk-emerald text-souk-ivory sticky top-0 z-40 shadow-[0_2px_20px_rgba(8,66,56,0.35)]">
-            <div className="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+            <div className="max-w-6xl mx-auto px-4 py-3 sm:py-4 flex items-center justify-between gap-3">
               <Link href="/" className="flex items-baseline gap-3 group">
                 <span aria-hidden className="self-center w-3 h-3 rounded-full bg-souk-amber shadow-[0_0_0_4px_rgba(201,138,45,0.25)]" />
-                <span className="text-2xl font-black tracking-tight group-hover:text-souk-sand transition-colors">{t('brand')}</span>
+                <span className="text-xl sm:text-2xl font-black tracking-tight whitespace-nowrap group-hover:text-souk-sand transition-colors">{t('brand')}</span>
                 <span className="text-sm text-souk-sand hidden sm:inline font-semibold">{t('tagline')}</span>
               </Link>
-              <nav className="flex items-center gap-3 sm:gap-6 text-sm font-bold">
-                <Link href="/" className="hover:text-souk-sand transition-colors">{t('nav.home')}</Link>
-                <Link href="/book" className="hover:text-souk-sand transition-colors">{t('nav.book')}</Link>
-                <Link href="/memberships" className="hover:text-souk-sand transition-colors">{t('nav.memberships')}</Link>
+              <nav className="flex items-center gap-2.5 sm:gap-6 text-[13px] sm:text-sm font-bold">
+                <Link href="/" className="hidden sm:inline hover:text-souk-sand transition-colors">{t('nav.home')}</Link>
+                <Link href="/book" className="whitespace-nowrap hover:text-souk-sand transition-colors">{t('nav.book')}</Link>
+                <Link href="/memberships" className="whitespace-nowrap hover:text-souk-sand transition-colors">{t('nav.memberships')}</Link>
                 {user?.role === 'ADMIN' && (
                   <Link href="/admin" className="hover:text-souk-sand transition-colors">
                     {t('nav.admin')}
@@ -54,14 +54,14 @@ export default async function LocaleLayout({
                 {user ? (
                   <Link
                     href="/bookings"
-                    className="bg-souk-ivory text-souk-emerald-deep rounded-full px-5 py-2 hover:bg-souk-sand active:scale-95 transition-all"
+                    className="whitespace-nowrap bg-souk-ivory text-souk-emerald-deep rounded-full px-3.5 py-1.5 sm:px-5 sm:py-2 hover:bg-souk-sand active:scale-95 transition-all"
                   >
                     {t('nav.bookings')}
                   </Link>
                 ) : (
                   <Link
                     href="/login"
-                    className="bg-souk-ivory text-souk-emerald-deep rounded-full px-5 py-2 hover:bg-souk-sand active:scale-95 transition-all"
+                    className="whitespace-nowrap bg-souk-ivory text-souk-emerald-deep rounded-full px-3.5 py-1.5 sm:px-5 sm:py-2 hover:bg-souk-sand active:scale-95 transition-all"
                   >
                     {t('nav.login')}
                   </Link>
