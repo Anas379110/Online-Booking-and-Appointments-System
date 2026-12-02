@@ -1,0 +1,23 @@
+services:
+  db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: ${DB_SA_PASSWORD:?set DB_SA_PASSWORD in .env}
+    ports: ["1433:1433"]
+    volumes: [booking-db-data:/var/opt/mssql]
+  api:
+    build: .
+    environment:
+      ConnectionStrings__DefaultConnection: Server=db,1433;Database=booking;User Id=sa;Password=${DB_SA_PASSWORD};Encrypt=True;TrustServerCertificate=True
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET in .env}
+      FRONTEND_ORIGIN: ${FRONTEND_ORIGIN:-http://localhost:3000}
+      APPLY_MIGRATIONS: "true"
+      SEED_DEMO_DATA: ${SEED_DEMO_DATA:-false}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      PAYMENTS_PROVIDER: ${PAYMENTS_PROVIDER:-SIMULATED}
+    ports: ["8080:8080"]
+    depends_on: [db]
+volumes:
+  booking-db-data:

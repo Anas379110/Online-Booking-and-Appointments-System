@@ -1,7 +1,7 @@
 # Online Booking & Appointment Reservation System
 **Online Booking & Appointment Reservation System** · Category: Web / App
 
-> The source code is not published in this repository.
+> Source: `frontend/` (Next.js 15, React + TypeScript, Arabic-first) and `api/` (ASP.NET Core 8 Web API, EF Core + SQL Server). Implementation docs in `docs/`.
 
 ## Project overview
 Full booking platform with Stripe, SendGrid, and Twilio.
