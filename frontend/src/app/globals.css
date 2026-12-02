@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+@theme {
+  --color-souk-ivory: #faf7f2;
+  --color-souk-sand: #e8dcc8;
+  --color-souk-emerald: #0d5c4d;
+  --color-souk-emerald-deep: #084238;
+  --color-souk-amber: #c98a2d;
+  --color-souk-ink: #1c2422;
+  --font-souk: var(--font-cairo), system-ui, sans-serif;
+}
+
+body {
+  background: var(--color-souk-ivory);
+  color: var(--color-souk-ink);
+}
