@@ -1,0 +1,24 @@
+name: Keepalive
+
+# Zero-cost keepalive for the free-tier deployment:
+# - wakes the Render services (they sleep after 15 min idle)
+# - runs real DB queries through the API so the somee.com SQL Server
+#   database stays active (somee removes databases after 30 days idle)
+
+on:
+  schedule:
+    - cron: '23 4 * * *' # daily
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: API health
+        run: curl -fsS --retry 3 --retry-delay 20 --max-time 120 https://booking-api-4dkv.onrender.com/api/v1/health
+      - name: DB-touching endpoints (services + staff)
+        run: |
+          curl -fsS --retry 3 --retry-delay 20 --max-time 120 https://booking-api-4dkv.onrender.com/api/v1/services -o /dev/null
+          curl -fsS --retry 3 --retry-delay 20 --max-time 120 https://booking-api-4dkv.onrender.com/api/v1/staff -o /dev/null
+      - name: Frontend
+        run: curl -fsS --retry 3 --retry-delay 20 --max-time 120 https://booking-web-nza4.onrender.com/en -o /dev/null
