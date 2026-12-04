@@ -18,3 +18,7 @@ Web/Apps Developer: built the web application from frontend through backend serv
 React, TypeScript, ASP.NET Core, SQL Server, Stripe, SendGrid, Azure, Docker, Twilio
 
 Details in [TECHSTACK.md](./TECHSTACK.md).
+
+## Run with Docker
+
+`docker compose -f api/docker-compose.yml up --build` starts the API stack from `api/`. The image build is tested in CI on every push (see the `docker` workflow).
