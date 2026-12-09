@@ -13,7 +13,7 @@ const cairo = Cairo({subsets: ['arabic', 'latin'], variable: '--font-cairo'});
 export async function generateMetadata({params}: {params: Promise<{locale: string}>}): Promise<Metadata> {
   const {locale} = await params;
   const t = await getTranslations({locale});
-  const title = `${t('brand')} — ${t('tagline')}`;
+  const title = `${t('brand')} â ${t('tagline')}`;
   return {title, description: t('tagline'), openGraph: {title, type: 'website', images: [{url: '/og.png', width: 1200, height: 630}]}, twitter: {card: 'summary_large_image', images: ['/og.png']}, metadataBase: new URL('https://booking-web-nza4.onrender.com'), other: {'directree-verify': 'directree-verify=b24adf5bbbb57dc99809b228d2f439c3'}};
 }
 
@@ -80,6 +80,7 @@ export default async function LocaleLayout({
               <div className="space-y-4 sm:text-end">
                 <p className="text-souk-sand leading-relaxed">{t('footer.note')}</p>
                 <a href="https://directory.wearefounders.uk/" target="_blank" rel="noopener" className="text-sm text-souk-ivory/60 underline hover:text-souk-sand">Listed on We Are Founders</a>
+                <a href="https://another.directory/tools/rimal-studio" title="Listed on Another Directory" target="_blank" rel="noopener"><img src="https://another.directory/badges/listed-light.svg" alt="Listed on Another Directory" width="214" height="48" /></a>
                 <p className="text-sm text-souk-ivory/60">{t('footer.rights')}</p>
               </div>
             </div>
