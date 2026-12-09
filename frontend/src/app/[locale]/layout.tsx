@@ -13,7 +13,7 @@ const cairo = Cairo({subsets: ['arabic', 'latin'], variable: '--font-cairo'});
 export async function generateMetadata({params}: {params: Promise<{locale: string}>}): Promise<Metadata> {
   const {locale} = await params;
   const t = await getTranslations({locale});
-  const title = `${t('brand')} â ${t('tagline')}`;
+  const title = `${t('brand')} — ${t('tagline')}`;
   return {title, description: t('tagline'), openGraph: {title, type: 'website', images: [{url: '/og.png', width: 1200, height: 630}]}, twitter: {card: 'summary_large_image', images: ['/og.png']}, metadataBase: new URL('https://booking-web-nza4.onrender.com'), other: {'directree-verify': 'directree-verify=b24adf5bbbb57dc99809b228d2f439c3'}};
 }
 
