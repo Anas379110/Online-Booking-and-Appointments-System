@@ -1,33 +1,187 @@
-export const metadata = {
-  title: "Pricing | Rimal Studio Booking",
-  description:
-    "Pricing for Rimal Studio Booking by OneTech Solutions: custom per-project builds starting from $1,500.",
-};
+import type {Metadata} from 'next';
+import {getTranslations} from 'next-intl/server';
 
-export default function PricingPage() {
+const BASE = 'https://booking-web-nza4.onrender.com';
+
+export async function generateMetadata({params}: {params: Promise<{locale: string}>}): Promise<Metadata> {
+  const {locale} = await params;
+  const t = await getTranslations({locale, namespace: 'pricing'});
+  const title = t('meta.title');
+  const description = t('meta.description');
+  return {
+    title,
+    description,
+    alternates: {canonical: `/${locale}/pricing`, languages: {ar: '/ar/pricing', en: '/en/pricing'}},
+    openGraph: {title, description, type: 'website', url: `${BASE}/${locale}/pricing`, images: [{url: '/og.png', width: 1200, height: 630}]},
+    twitter: {card: 'summary_large_image', title, description, images: ['/og.png']},
+  };
+}
+
+type TextPair = {title: string; text: string};
+type FaqItem = {q: string; a: string};
+
+export default async function PricingPage({params}: {params: Promise<{locale: string}>}) {
+  const {locale} = await params;
+  const t = await getTranslations({locale, namespace: 'pricing'});
+  const audience = t.raw('audience.items') as TextPair[];
+  const features = t.raw('features.items') as TextPair[];
+  const howSteps = t.raw('how.steps') as TextPair[];
+  const faqItems = t.raw('faq.items') as FaqItem[];
+  const proFeatures = t.raw('plans.pro.features') as string[];
+  const anchors = [
+    {id: 'audience', label: t('anchor.audience')},
+    {id: 'features', label: t('anchor.features')},
+    {id: 'plans', label: t('anchor.plans')},
+    {id: 'how', label: t('anchor.how')},
+    {id: 'company', label: t('anchor.company')},
+    {id: 'faq', label: t('anchor.faq')},
+  ];
+
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'Rimal Studio Booking',
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Web',
+    url: `${BASE}/${locale}/pricing`,
+    inLanguage: ['ar', 'en'],
+    author: {'@type': 'Organization', name: 'OneTech Solutions', url: 'https://onetech-site.onrender.com'},
+    offers: {
+      '@type': 'Offer',
+      name: 'Pro',
+      priceSpecification: {'@type': 'UnitPriceSpecification', price: '30', priceCurrency: 'USD', unitText: 'MONTH'},
+    },
+  };
+
   return (
-    <main style={{ maxWidth: 720, margin: "0 auto", padding: "48px 24px" }}>
-      <h1>Pricing</h1>
-      <p>
-        Rimal Studio Booking is delivered per project by OneTech Solutions
-        (Aleppo, Syria). Each build is scoped and quoted for the individual
-        business.
-      </p>
-      <h2>Build</h2>
-      <p>
-        Custom builds start from <strong>$1,500</strong>. Final pricing
-        depends on scope, integrations, and languages required.
-      </p>
-      <h2>Support</h2>
-      <p>
-        An optional monthly support plan is available after launch, quoted
-        per project.
-      </p>
-      <p>
-        Contact us at{" "}
-        <a href="mailto:onetechmena@proton.me">onetechmena@proton.me</a> for
-        a quote.
-      </p>
-    </main>
+    <div className="bg-souk-ivory text-souk-ink">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify(jsonLd)}} />
+
+      <nav aria-label={t('anchor.label')} className="sticky top-[60px] sm:top-[68px] z-30 bg-souk-ivory/95 backdrop-blur border-b border-souk-sand/60">
+        <div className="max-w-6xl mx-auto px-4 flex gap-1 overflow-x-auto text-[13px] sm:text-sm font-bold">
+          {anchors.map((a) => (
+            <a key={a.id} href={`#${a.id}`} className="whitespace-nowrap px-3 py-2.5 text-souk-emerald hover:bg-souk-sand/40 rounded-full transition-colors">
+              {a.label}
+            </a>
+          ))}
+        </div>
+      </nav>
+
+      <section className="bg-souk-emerald text-souk-ivory">
+        <div className="max-w-6xl mx-auto px-4 py-16 sm:py-24 text-center space-y-6">
+          <p className="text-souk-amber font-extrabold tracking-wide text-sm">{t('hero.eyebrow')}</p>
+          <h1 className="text-3xl sm:text-5xl font-black leading-tight max-w-3xl mx-auto">{t('hero.title')}</h1>
+          <p className="text-souk-sand text-lg sm:text-xl max-w-2xl mx-auto leading-relaxed">{t('hero.subtitle')}</p>
+          <div className="flex flex-wrap justify-center gap-3 pt-2">
+            <a href="#plans" className="bg-souk-amber text-souk-emerald-deep font-extrabold rounded-full px-7 py-3 hover:bg-souk-honey active:scale-95 transition-all">
+              {t('hero.ctaPlans')}
+            </a>
+            <a href="#features" className="border-2 border-souk-ivory/70 text-souk-ivory font-bold rounded-full px-7 py-3 hover:bg-souk-ivory hover:text-souk-emerald-deep active:scale-95 transition-all">
+              {t('hero.ctaFeatures')}
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section id="audience" className="max-w-6xl mx-auto px-4 py-16 sm:py-20 scroll-mt-28">
+        <h2 className="text-2xl sm:text-3xl font-black text-souk-emerald-deep text-center">{t('audience.title')}</h2>
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {audience.map((item) => (
+            <div key={item.title} className="bg-white rounded-2xl border border-souk-sand/70 p-6 shadow-sm hover:shadow-md transition-shadow">
+              <p className="text-lg font-extrabold text-souk-emerald">{item.title}</p>
+              <p className="mt-2 text-sm leading-relaxed text-souk-ink/80">{item.text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section id="features" className="bg-souk-sand/30 scroll-mt-28">
+        <div className="max-w-6xl mx-auto px-4 py-16 sm:py-20">
+          <h2 className="text-2xl sm:text-3xl font-black text-souk-emerald-deep text-center">{t('features.title')}</h2>
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {features.map((item) => (
+              <div key={item.title} className="bg-white rounded-2xl border border-souk-sand/70 p-6 shadow-sm">
+                <span aria-hidden className="inline-block w-2.5 h-2.5 rounded-full bg-souk-amber mb-3" />
+                <p className="font-extrabold text-souk-emerald">{item.title}</p>
+                <p className="mt-2 text-sm leading-relaxed text-souk-ink/80">{item.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="plans" className="max-w-6xl mx-auto px-4 py-16 sm:py-20 scroll-mt-28">
+        <h2 className="text-2xl sm:text-3xl font-black text-souk-emerald-deep text-center">{t('plans.title')}</h2>
+        <p className="mt-3 text-center text-lg font-extrabold text-souk-emerald">{t('plans.intro')}</p>
+        <p className="mt-1 text-center text-sm text-souk-ink/60">{t('plans.note')}</p>
+        <div className="mt-10 max-w-md mx-auto">
+          <div className="relative bg-souk-emerald text-souk-ivory rounded-3xl p-8 shadow-lg flex flex-col">
+            <span className="absolute -top-3.5 start-8 bg-souk-amber text-souk-emerald-deep text-xs font-black rounded-full px-4 py-1.5">{t('plans.pro.badge')}</span>
+            <p className="text-xl font-extrabold">{t('plans.pro.name')}</p>
+            <p className="mt-4 flex items-baseline gap-2">
+              <span className="text-sm font-bold text-souk-sand">{t('plans.pro.from')}</span>
+              <span className="text-5xl font-black">{t('plans.pro.price')}</span>
+              <span className="text-souk-sand font-bold">{t('plans.pro.period')}</span>
+            </p>
+            <p className="mt-2 text-sm text-souk-sand">{t('plans.pro.tagline')}</p>
+            <ul className="mt-6 space-y-3 text-sm leading-relaxed flex-1">
+              {proFeatures.map((f) => (
+                <li key={f} className="flex gap-2.5">
+                  <span aria-hidden className="mt-1.5 w-2 h-2 rounded-full bg-souk-amber shrink-0" />
+                  <span>{f}</span>
+                </li>
+              ))}
+            </ul>
+            <a href="mailto:onetechmena@proton.me" className="mt-8 text-center bg-souk-amber text-souk-emerald-deep font-extrabold rounded-full px-6 py-3 hover:bg-souk-honey active:scale-95 transition-all">
+              {t('plans.pro.cta')}
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section id="how" className="bg-souk-sand/30 scroll-mt-28">
+        <div className="max-w-6xl mx-auto px-4 py-16 sm:py-20">
+          <h2 className="text-2xl sm:text-3xl font-black text-souk-emerald-deep text-center">{t('how.title')}</h2>
+          <div className="mt-10 grid gap-5 sm:grid-cols-3 max-w-4xl mx-auto">
+            {howSteps.map((step, i) => (
+              <div key={step.title} className="bg-white rounded-2xl border border-souk-sand/70 p-6 shadow-sm text-center">
+                <span aria-hidden className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-souk-emerald text-souk-ivory font-black">{i + 1}</span>
+                <p className="mt-4 font-extrabold text-souk-emerald">{step.title}</p>
+                <p className="mt-2 text-sm leading-relaxed text-souk-ink/80">{step.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="company" className="max-w-6xl mx-auto px-4 py-16 sm:py-20 scroll-mt-28">
+        <div className="bg-white rounded-3xl border border-souk-sand/70 p-8 sm:p-10 shadow-sm max-w-3xl mx-auto text-center space-y-4">
+          <h2 className="text-2xl sm:text-3xl font-black text-souk-emerald-deep">{t('company.title')}</h2>
+          <p className="leading-relaxed text-souk-ink/80">{t('company.text')}</p>
+          <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm font-bold text-souk-emerald pt-2">
+            <a href="mailto:onetechmena@proton.me" className="hover:text-souk-amber transition-colors" dir="ltr">onetechmena@proton.me</a>
+            <a href="tel:+963995263075" className="hover:text-souk-amber transition-colors" dir="ltr">+963 99 526 3075</a>
+            <a href="https://onetech-site.onrender.com" target="_blank" rel="noopener" className="hover:text-souk-amber transition-colors">onetech-site.onrender.com</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="faq" className="bg-souk-sand/30 scroll-mt-28">
+        <div className="max-w-3xl mx-auto px-4 py-16 sm:py-20">
+          <h2 className="text-2xl sm:text-3xl font-black text-souk-emerald-deep text-center">{t('faq.title')}</h2>
+          <div className="mt-10 space-y-4">
+            {faqItems.map((item) => (
+              <details key={item.q} className="group bg-white rounded-2xl border border-souk-sand/70 p-5 shadow-sm">
+                <summary className="cursor-pointer font-extrabold text-souk-emerald list-none flex items-center justify-between gap-3">
+                  {item.q}
+                  <span aria-hidden className="text-souk-amber text-xl transition-transform group-open:rotate-45">+</span>
+                </summary>
+                <p className="mt-3 text-sm leading-relaxed text-souk-ink/80">{item.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+    </div>
   );
 }

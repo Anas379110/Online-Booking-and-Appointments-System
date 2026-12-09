@@ -8,7 +8,8 @@
     "login": "Sign in",
     "register": "Create account",
     "bookings": "My bookings",
-    "admin": "Admin"
+    "admin": "Admin",
+    "pricing": "Pricing"
   },
   "hero": {
     "title": "Calm starts with a booked hour",
@@ -152,5 +153,147 @@
   "cta": {
     "title": "Ready for your quiet hour?",
     "text": "Pick a treatment, choose your specialist and arrive to everything prepared"
+  },
+  "pricing": {
+    "meta": {
+      "title": "Pricing | Rimal Studio Booking by OneTech Solutions",
+      "description": "Rimal Studio Booking: a bilingual appointment-booking system by OneTech Solutions. Starter $0, Pro $30/month. Real-time availability, instant confirmation, automatic reminders."
+    },
+    "anchor": {
+      "label": "On this page",
+      "audience": "Who it is for",
+      "features": "Features",
+      "plans": "Pricing",
+      "how": "How it works",
+      "company": "Company",
+      "faq": "FAQ"
+    },
+    "hero": {
+      "eyebrow": "OneTech Solutions",
+      "title": "Rimal Studio Booking — a bilingual appointment-booking system by OneTech Solutions",
+      "subtitle": "Real-time availability, instant confirmation, and automatic reminders before each visit.",
+      "ctaPlans": "See plans",
+      "ctaFeatures": "Explore features"
+    },
+    "audience": {
+      "title": "Who it is for",
+      "items": [
+        {
+          "title": "Clinics",
+          "text": "Manage patient appointments and cut no-shows with automatic reminders."
+        },
+        {
+          "title": "Salons and studios",
+          "text": "A clear schedule for services, specialists and working hours."
+        },
+        {
+          "title": "Consultants and teachers",
+          "text": "One booking page where clients pick a service and a time."
+        },
+        {
+          "title": "Service businesses",
+          "text": "Organized bookings for the whole team from one place."
+        }
+      ]
+    },
+    "features": {
+      "title": "What you get",
+      "items": [
+        {
+          "title": "Live availability calendar",
+          "text": "Shows open times in real time and prevents double bookings."
+        },
+        {
+          "title": "Instant booking confirmation",
+          "text": "Confirmation arrives the moment a time is chosen."
+        },
+        {
+          "title": "Cancellation management",
+          "text": "Customers can cancel their booking with no charge to them."
+        },
+        {
+          "title": "Automatic visit reminders",
+          "text": "A reminder before each visit so everyone arrives on time."
+        },
+        {
+          "title": "Arabic and English interface",
+          "text": "Full language and direction switch from any page."
+        },
+        {
+          "title": "Mobile-first",
+          "text": "The complete experience works from a phone screen."
+        },
+        {
+          "title": "Services, staff and hours",
+          "text": "A dashboard to manage services, team members and working hours."
+        },
+        {
+          "title": "Payments-ready via Stripe",
+          "text": "Built ready to accept payments once you activate them."
+        }
+      ]
+    },
+    "plans": {
+      "title": "Pricing",
+      "note": "Prices as published December 2026.",
+      "pro": {
+        "name": "Pro",
+        "price": "$30",
+        "period": "/month",
+        "badge": "For growing teams",
+        "tagline": "For teams that want reminders, branding and payment collection.",
+        "features": [
+          "Unlimited staff and services",
+          "Automatic reminders",
+          "Payment collection",
+          "Custom branding"
+        ],
+        "cta": "Contact us",
+        "from": "from"
+      },
+      "intro": "Subscriptions from $30/month"
+    },
+    "how": {
+      "title": "How it works",
+      "steps": [
+        {
+          "title": "Choose a service",
+          "text": "The customer picks the service and the specialist that suit them."
+        },
+        {
+          "title": "Pick a time",
+          "text": "Live availability shows the open slots to choose from."
+        },
+        {
+          "title": "Get instant confirmation",
+          "text": "The booking is confirmed right away, with a reminder before the visit."
+        }
+      ]
+    },
+    "company": {
+      "title": "About OneTech Solutions",
+      "text": "OneTech Solutions is a software company from Aleppo al-Furqan, working remotely. We build booking, commerce and operations systems for local and regional businesses."
+    },
+    "faq": {
+      "title": "Questions",
+      "items": [
+        {
+          "q": "Can a customer cancel a booking?",
+          "a": "Yes. Customers cancel from their bookings page with no charge to them, and the slot opens up again right away."
+        },
+        {
+          "q": "Which languages does it support?",
+          "a": "Arabic and English, with a full language and direction switch on every page."
+        },
+        {
+          "q": "Does it accept payments?",
+          "a": "The system is payments-ready via Stripe. Payment collection is activated on the Pro plan."
+        },
+        {
+          "q": "How is data handled?",
+          "a": "We store only what a booking needs: a name, contact details and appointment times. Data is never shared with outside parties."
+        }
+      ]
+    }
   }
 }
