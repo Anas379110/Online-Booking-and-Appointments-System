@@ -79,6 +79,7 @@ export default async function LocaleLayout({
               </div>
               <div className="space-y-4 sm:text-end">
                 <p className="text-souk-sand leading-relaxed">{t('footer.note')}</p>
+                <a href="https://directory.wearefounders.uk/" target="_blank" rel="noopener" className="text-sm text-souk-ivory/60 underline hover:text-souk-sand">Listed on We Are Founders</a>
                 <p className="text-sm text-souk-ivory/60">{t('footer.rights')}</p>
               </div>
             </div>
