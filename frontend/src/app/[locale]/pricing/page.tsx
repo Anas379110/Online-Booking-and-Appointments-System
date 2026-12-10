@@ -27,7 +27,8 @@ export default async function PricingPage({params}: {params: Promise<{locale: st
   const features = t.raw('features.items') as TextPair[];
   const howSteps = t.raw('how.steps') as TextPair[];
   const faqItems = t.raw('faq.items') as FaqItem[];
-  const proFeatures = t.raw('plans.pro.features') as string[];
+  const subLocalFeatures = t.raw('plans.subLocal.features') as string[];
+  const subIntlFeatures = t.raw('plans.subIntl.features') as string[];
   const anchors = [
     {id: 'audience', label: t('anchor.audience')},
     {id: 'features', label: t('anchor.features')},
@@ -46,11 +47,12 @@ export default async function PricingPage({params}: {params: Promise<{locale: st
     url: `${BASE}/${locale}/pricing`,
     inLanguage: ['ar', 'en'],
     author: {'@type': 'Organization', name: 'OneTech Solutions', url: 'https://onetech-site.onrender.com'},
-    offers: {
-      '@type': 'Offer',
-      name: 'Pro',
-      priceSpecification: {'@type': 'UnitPriceSpecification', price: '30', priceCurrency: 'USD', unitText: 'MONTH'},
-    },
+    offers: [
+      {'@type': 'AggregateOffer', name: 'Local build (Level 1)', lowPrice: '100', highPrice: '300', priceCurrency: 'USD'},
+      {'@type': 'AggregateOffer', name: 'International build (Level 1)', lowPrice: '300', highPrice: '800', priceCurrency: 'USD'},
+      {'@type': 'Offer', name: 'Local subscription', priceSpecification: {'@type': 'UnitPriceSpecification', price: '30', priceCurrency: 'USD', unitText: 'MONTH'}},
+      {'@type': 'Offer', name: 'International retainer', priceSpecification: {'@type': 'UnitPriceSpecification', price: '100', priceCurrency: 'USD', unitText: 'MONTH'}},
+    ],
   };
 
   return (
@@ -112,20 +114,35 @@ export default async function PricingPage({params}: {params: Promise<{locale: st
 
       <section id="plans" className="max-w-6xl mx-auto px-4 py-16 sm:py-20 scroll-mt-28">
         <h2 className="text-2xl sm:text-3xl font-black text-souk-emerald-deep text-center">{t('plans.title')}</h2>
-        <p className="mt-3 text-center text-lg font-extrabold text-souk-emerald">{t('plans.intro')}</p>
-        <p className="mt-1 text-center text-sm text-souk-ink/60">{t('plans.note')}</p>
-        <div className="mt-10 max-w-md mx-auto">
-          <div className="relative bg-souk-emerald text-souk-ivory rounded-3xl p-8 shadow-lg flex flex-col">
-            <span className="absolute -top-3.5 start-8 bg-souk-amber text-souk-emerald-deep text-xs font-black rounded-full px-4 py-1.5">{t('plans.pro.badge')}</span>
-            <p className="text-xl font-extrabold">{t('plans.pro.name')}</p>
+        <p className="mt-3 text-center text-sm text-souk-ink/60">{t('plans.note')}</p>
+
+        <h3 className="mt-12 text-lg font-black text-souk-emerald text-center">{t('plans.buildTitle')}</h3>
+        <div className="mt-6 grid gap-6 md:grid-cols-2 max-w-4xl mx-auto">
+          {(['local', 'international'] as const).map((key) => (
+            <div key={key} className="bg-white rounded-3xl border border-souk-sand/70 p-8 shadow-sm flex flex-col">
+              <p className="text-xl font-extrabold text-souk-emerald">{t(`plans.${key}.name`)}</p>
+              <p className="mt-4"><span className="text-4xl font-black text-souk-emerald-deep">{t(`plans.${key}.price`)}</span></p>
+              <p className="mt-2 text-sm text-souk-ink/70 flex-1">{t(`plans.${key}.tagline`)}</p>
+              <a href="mailto:onetechmena@proton.me" className="mt-8 text-center border-2 border-souk-emerald text-souk-emerald font-extrabold rounded-full px-6 py-3 hover:bg-souk-emerald hover:text-souk-ivory active:scale-95 transition-all">
+                {t('plans.cta')}
+              </a>
+            </div>
+          ))}
+        </div>
+        <p className="mt-6 max-w-4xl mx-auto text-center text-sm font-bold text-souk-emerald bg-souk-sand/40 rounded-2xl px-6 py-4">{t('plans.pilot')}</p>
+
+        <h3 className="mt-14 text-lg font-black text-souk-emerald text-center">{t('plans.subsTitle')}</h3>
+        <div className="mt-6 grid gap-6 md:grid-cols-2 max-w-4xl mx-auto">
+          <div className="bg-souk-emerald text-souk-ivory rounded-3xl p-8 shadow-lg flex flex-col">
+            <p className="text-xl font-extrabold">{t('plans.subLocal.name')}</p>
             <p className="mt-4 flex items-baseline gap-2">
-              <span className="text-sm font-bold text-souk-sand">{t('plans.pro.from')}</span>
-              <span className="text-5xl font-black">{t('plans.pro.price')}</span>
-              <span className="text-souk-sand font-bold">{t('plans.pro.period')}</span>
+              <span className="text-sm font-bold text-souk-sand">{t('plans.subLocal.from')}</span>
+              <span className="text-5xl font-black">{t('plans.subLocal.price')}</span>
+              <span className="text-souk-sand font-bold">{t('plans.subLocal.period')}</span>
             </p>
-            <p className="mt-2 text-sm text-souk-sand">{t('plans.pro.tagline')}</p>
+            <p className="mt-2 text-sm text-souk-sand">{t('plans.subLocal.tagline')}</p>
             <ul className="mt-6 space-y-3 text-sm leading-relaxed flex-1">
-              {proFeatures.map((f) => (
+              {subLocalFeatures.map((f) => (
                 <li key={f} className="flex gap-2.5">
                   <span aria-hidden className="mt-1.5 w-2 h-2 rounded-full bg-souk-amber shrink-0" />
                   <span>{f}</span>
@@ -133,7 +150,27 @@ export default async function PricingPage({params}: {params: Promise<{locale: st
               ))}
             </ul>
             <a href="mailto:onetechmena@proton.me" className="mt-8 text-center bg-souk-amber text-souk-emerald-deep font-extrabold rounded-full px-6 py-3 hover:bg-souk-honey active:scale-95 transition-all">
-              {t('plans.pro.cta')}
+              {t('plans.cta')}
+            </a>
+          </div>
+          <div className="bg-souk-emerald-deep text-souk-ivory rounded-3xl p-8 shadow-lg flex flex-col">
+            <p className="text-xl font-extrabold">{t('plans.subIntl.name')}</p>
+            <p className="mt-4 flex items-baseline gap-2">
+              <span className="text-sm font-bold text-souk-sand">{t('plans.subIntl.from')}</span>
+              <span className="text-5xl font-black">{t('plans.subIntl.price')}</span>
+              <span className="text-souk-sand font-bold">{t('plans.subIntl.period')}</span>
+            </p>
+            <p className="mt-2 text-sm text-souk-sand">{t('plans.subIntl.tagline')}</p>
+            <ul className="mt-6 space-y-3 text-sm leading-relaxed flex-1">
+              {subIntlFeatures.map((f) => (
+                <li key={f} className="flex gap-2.5">
+                  <span aria-hidden className="mt-1.5 w-2 h-2 rounded-full bg-souk-amber shrink-0" />
+                  <span>{f}</span>
+                </li>
+              ))}
+            </ul>
+            <a href="mailto:onetechmena@proton.me" className="mt-8 text-center bg-souk-amber text-souk-emerald-deep font-extrabold rounded-full px-6 py-3 hover:bg-souk-honey active:scale-95 transition-all">
+              {t('plans.cta')}
             </a>
           </div>
         </div>

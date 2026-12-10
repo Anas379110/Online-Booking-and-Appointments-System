@@ -236,22 +236,46 @@
     "plans": {
       "title": "Pricing",
       "note": "Prices as published December 2026.",
-      "pro": {
-        "name": "Pro",
+      "buildTitle": "Build — Level 1",
+      "pilot": "The first 3–5 clients get a 30–40% discount in exchange for a case study and a video testimonial.",
+      "local": {
+        "name": "Local build",
+        "price": "$100–300",
+        "tagline": "A complete booking site for a local business, in Arabic and English."
+      },
+      "international": {
+        "name": "International build",
+        "price": "$300–800",
+        "tagline": "The same system prepared for international clients and markets."
+      },
+      "subsTitle": "Subscriptions",
+      "subLocal": {
+        "name": "Local subscription",
         "price": "$30",
         "period": "/month",
-        "badge": "For growing teams",
-        "tagline": "For teams that want reminders, branding and payment collection.",
+        "from": "from",
+        "tagline": "Hosting, updates and support for a local business.",
         "features": [
           "Unlimited staff and services",
           "Automatic reminders",
           "Payment collection",
           "Custom branding"
-        ],
-        "cta": "Contact us",
-        "from": "from"
+        ]
       },
-      "intro": "Subscriptions from $30/month"
+      "subIntl": {
+        "name": "International retainer",
+        "price": "$100",
+        "period": "/month",
+        "from": "from",
+        "tagline": "Ongoing development, priority support and growth work.",
+        "features": [
+          "Everything in the local subscription",
+          "Ongoing feature development",
+          "Priority support",
+          "Monthly review and improvements"
+        ]
+      },
+      "cta": "Contact us"
     },
     "how": {
       "title": "How it works",
