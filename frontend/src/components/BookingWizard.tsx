@@ -46,7 +46,10 @@ export default function BookingWizard({
 }) {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const [serviceId, setServiceId] = useState(searchParams.get('service') ?? services[0]?.id ?? '');
+  const [serviceId, setServiceId] = useState(() => {
+    const requested = searchParams.get('service');
+    return services.find((item) => item.id === requested)?.id ?? services[0]?.id ?? '';
+  });
   const [staffId, setStaffId] = useState(staff[0]?.id ?? '');
   const [date, setDate] = useState(() => {
     const tomorrow = new Date(Date.now() + 24 * 60 * 60_000);
@@ -72,10 +75,13 @@ export default function BookingWizard({
   useEffect(() => {
     setSlot('');
     setSlots([]);
-    if (!serviceId || !staffId || !date) return;
+    if (!serviceId || !staffId || !date) {
+      setLoadingSlots(false);
+      return;
+    }
     let cancelled = false;
     setLoadingSlots(true);
-    fetch(`/api/availability?serviceId=${serviceId}&staffId=${staffId}&date=${date}`, {cache: 'no-store'})
+    fetch(`/api/availability?${new URLSearchParams({serviceId, staffId, date})}`, {cache: 'no-store'})
       .then((res) => (res.ok ? res.json() : {slots: []}))
       .then((data: {slots?: Slot[]}) => {
         if (!cancelled) setSlots(data.slots ?? []);
@@ -108,7 +114,7 @@ export default function BookingWizard({
       if (res.status === 409) {
         setMessage({kind: 'err', text: labels.conflict});
         setSlot('');
-        const fresh = await fetch(`/api/availability?serviceId=${serviceId}&staffId=${staffId}&date=${date}`, {cache: 'no-store'});
+        const fresh = await fetch(`/api/availability?${new URLSearchParams({serviceId, staffId, date})}`, {cache: 'no-store'});
         if (fresh.ok) setSlots(((await fresh.json()) as {slots?: Slot[]}).slots ?? []);
         return;
       }
@@ -224,6 +230,7 @@ export default function BookingWizard({
                   key={item.id}
                   type="button"
                   onClick={() => setServiceId(item.id)}
+                  aria-pressed={item.id === serviceId}
                   className={`text-start rounded-3xl overflow-hidden ring-2 transition-all bg-white ${
                     item.id === serviceId ? 'ring-souk-emerald shadow-lift' : 'ring-souk-sand/70 hover:ring-souk-emerald/50 shadow-card'
                   }`}
