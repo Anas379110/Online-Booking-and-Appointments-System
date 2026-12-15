@@ -157,7 +157,7 @@
   "pricing": {
     "meta": {
       "title": "Pricing | Rimal Studio Booking by OneTech Solutions",
-      "description": "Rimal Studio Booking: a bilingual appointment-booking system by OneTech Solutions. Starter $0, Pro $30/month. Real-time availability, instant confirmation, automatic reminders."
+      "description": "Rimal Studio Booking is a bilingual appointment-booking system by OneTech Solutions. View available times and manage appointments in Arabic or English."
     },
     "anchor": {
       "label": "On this page",
@@ -171,7 +171,7 @@
     "hero": {
       "eyebrow": "OneTech Solutions",
       "title": "Rimal Studio Booking — a bilingual appointment-booking system by OneTech Solutions",
-      "subtitle": "Real-time availability, instant confirmation, and automatic reminders before each visit.",
+      "subtitle": "View available times and manage appointments in Arabic or English.",
       "ctaPlans": "See plans",
       "ctaFeatures": "Explore features"
     },
@@ -180,7 +180,7 @@
       "items": [
         {
           "title": "Clinics",
-          "text": "Manage patient appointments and cut no-shows with automatic reminders."
+          "text": "Manage appointment times and changes in one place."
         },
         {
           "title": "Salons and studios",
@@ -204,16 +204,16 @@
           "text": "Shows open times in real time and prevents double bookings."
         },
         {
-          "title": "Instant booking confirmation",
-          "text": "Confirmation arrives the moment a time is chosen."
+          "title": "Booking in your account",
+          "text": "Sign in to continue booking and view your appointments."
         },
         {
           "title": "Cancellation management",
-          "text": "Customers can cancel their booking with no charge to them."
+          "text": "Signed-in customers can manage eligible appointments from their account."
         },
         {
-          "title": "Automatic visit reminders",
-          "text": "A reminder before each visit so everyone arrives on time."
+          "title": "Booking status",
+          "text": "View appointment status in your account."
         },
         {
           "title": "Arabic and English interface",
@@ -228,8 +228,8 @@
           "text": "A dashboard to manage services, team members and working hours."
         },
         {
-          "title": "Payments-ready via Stripe",
-          "text": "Built ready to accept payments once you activate them."
+          "title": "Stripe integration",
+          "text": "Payment availability depends on how the service is set up."
         }
       ]
     },
@@ -257,8 +257,6 @@
         "tagline": "Hosting, updates and support for a local business.",
         "features": [
           "Unlimited staff and services",
-          "Automatic reminders",
-          "Payment collection",
           "Custom branding"
         ]
       },
@@ -289,8 +287,8 @@
           "text": "Live availability shows the open slots to choose from."
         },
         {
-          "title": "Get instant confirmation",
-          "text": "The booking is confirmed right away, with a reminder before the visit."
+          "title": "Continue in your account",
+          "text": "Sign in to continue booking and see the status of your appointment in your account."
         }
       ]
     },
@@ -303,7 +301,7 @@
       "items": [
         {
           "q": "Can a customer cancel a booking?",
-          "a": "Yes. Customers cancel from their bookings page with no charge to them, and the slot opens up again right away."
+          "a": "Customers can manage eligible bookings from their account."
         },
         {
           "q": "Which languages does it support?",
@@ -311,11 +309,11 @@
         },
         {
           "q": "Does it accept payments?",
-          "a": "The system is payments-ready via Stripe. Payment collection is activated on the Pro plan."
+          "a": "The system supports a Stripe integration. Payment availability depends on how the service is set up."
         },
         {
           "q": "How is data handled?",
-          "a": "We store only what a booking needs: a name, contact details and appointment times. Data is never shared with outside parties."
+          "a": "We use account and appointment information to run the booking service. This may include your name, contact details, appointment times and any notes you choose to add."
         }
       ]
     }
