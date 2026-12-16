@@ -68,3 +68,15 @@ DOTNET_CLI_USE_MSBUILD_SERVER=0 MSBUILDDISABLENODEREUSE=1 \
 Expect `Test Run Successful`, `Total tests: 1`, and `Passed: 1`. The same booking must move from `PENDING` to `CONFIRMED` to `CANCELLED`, and its simulated payment from `PAID` to `REFUNDED`. The test also checks the associated confirmation record. The record's `SENT` value indicates that the log-only sender returned successfully, not that an email or SMS left the test. The fixture constructs the services directly, uses an in-memory SQLite database and synthetic records, and only wires the simulated payment and log-only sender. Nothing needs to be cleaned up in the hosted app.
 
 The patch is a local test aid, not a change in the public repository. Without it, the original suite covers creation, confirmation, and cancellation in separate tests. Do not start the hosted app or replace the test providers with live credentials to reproduce this result.
+
+## Public reviewer path (live site, repeatable)
+
+Verified end-to-end on 2026-12-16 with a synthetic account against the live deployment:
+
+1. Register a new account at `/en/register` (any email; the site is a demonstration, so do not use real personal data).
+2. Book any open future slot from the catalog (`/en/book`).
+3. At checkout, pay with Stripe's test card `4242 4242 4242 4242`, any future expiry, any CVC and any ZIP. Payments run in Stripe test mode: no real charge is made.
+4. After the redirect back, open "My bookings": the booking shows `CONFIRMED` with its Stripe payment recorded. Confirmation arrives through the registered Stripe webhook (`checkout.session.completed`), which is enabled on the live API.
+5. Cancel the booking from the same page: it shows `CANCELLED` with the reason and timestamp.
+
+Notes for reviewers: booking notifications go only to the venue's own inbox, never to customer email or SMS. Automated customer reminders are not a current feature.
