@@ -148,7 +148,8 @@
   "footer": {
     "rights": "Rimal Studio",
     "note": "Wellness and care by appointment",
-    "aboutText": "A quiet place for massage, skin care and yoga, booked online in moments"
+    "aboutText": "A quiet place for massage, skin care and yoga, booked online in moments",
+    "privacy": "Privacy notice"
   },
   "cta": {
     "title": "Ready for your quiet hour?",
@@ -317,5 +318,64 @@
         }
       ]
     }
+  },
+  "privacy": {
+    "title": "Privacy notice",
+    "updated": "Last updated: December 16, 2026",
+    "sections": [
+      {
+        "heading": "Who we are",
+        "paragraphs": [
+          "Rimal Studio is an online booking site operated by OneTech Solutions, Armanaz, Idlib, Syria. For any question about your data, email onetechmena@proton.me."
+        ]
+      },
+      {
+        "heading": "What we store",
+        "paragraphs": [
+          "Account details: your name, email address, a hashed form of your password, and your phone number if you choose to add it.",
+          "Booking details: the service and staff member you pick, appointment times, price, and any notes or cancellation reasons you enter.",
+          "Payment records: the provider, a payment reference, the amount and the status. We never see or store card numbers.",
+          "Membership records, booking notification records, and technical audit logs used to run and secure the service."
+        ]
+      },
+      {
+        "heading": "Where your data is processed",
+        "paragraphs": [
+          "The site and its API are hosted on Render. The database is a small no-cost SQL Server plan at somee.com.",
+          "Payments run through Stripe in test mode: no real charges are made, and any card details are handled by Stripe, never by this site.",
+          "Booking notifications go only to the studio's own inbox; we do not send customers email or SMS. This site runs no advertising or analytics trackers."
+        ]
+      },
+      {
+        "heading": "Sign-in",
+        "paragraphs": [
+          "Signing in issues a secure token stored in an httpOnly cookie so the site can recognize your account."
+        ]
+      },
+      {
+        "heading": "How long data is kept",
+        "paragraphs": [
+          "We do not set a fixed retention period. The no-cost database host may remove idle databases after 30 days, and the site then restores its sample content on restart, so accounts and bookings can disappear at any time without notice."
+        ]
+      },
+      {
+        "heading": "Access, correction and deletion",
+        "paragraphs": [
+          "There is no self-serve deletion yet. To access, correct or delete your account and bookings, email onetechmena@proton.me and we will remove the records from the live database."
+        ]
+      },
+      {
+        "heading": "A note on this site's nature",
+        "paragraphs": [
+          "This site currently showcases a booking system build, and its catalog content is sample data. Please do not enter real personal information while evaluating it."
+        ]
+      },
+      {
+        "heading": "Changes to this notice",
+        "paragraphs": [
+          "We update this page when data handling changes, with the date shown above."
+        ]
+      }
+    ]
   }
 }
