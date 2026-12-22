@@ -1,0 +1,98 @@
+"""Exercise the actual localized Next pages against an isolated unavailable API."""
+import json
+import os
+from pathlib import Path
+import socket
+import subprocess
+import tempfile
+import threading
+import time
+from urllib.error import URLError
+from urllib.request import urlopen
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+from playwright.sync_api import sync_playwright
+
+
+class Fixture(BaseHTTPRequestHandler):
+    paths = set()
+    release = threading.Event()
+
+    def do_GET(self):
+        self.paths.add(self.path)
+        # Keep the socket open without sending even HTTP headers until the test ends.
+        self.release.wait()
+
+    def log_message(self, *_):
+        pass
+
+
+def main():
+    frontend = Path(__file__).resolve().parent.parent
+    with ThreadingHTTPServer(('127.0.0.1', 0), Fixture) as backend:
+        thread = threading.Thread(target=backend.serve_forever, daemon=True)
+        thread.start()
+        with socket.socket() as slot:
+            slot.bind(('127.0.0.1', 0))
+            frontend_port = slot.getsockname()[1]
+        base = f'http://127.0.0.1:{frontend_port}'
+        with tempfile.TemporaryFile(mode='w+') as log:
+            server = subprocess.Popen(
+                [str(frontend / 'node_modules/.bin/next'), 'dev', '--hostname', '127.0.0.1', '--port', str(frontend_port)],
+                cwd=frontend, stdout=log, stderr=subprocess.STDOUT,
+                env={**os.environ, 'BOOKING_API_URL': f'http://127.0.0.1:{backend.server_port}/api/v1'},
+            )
+            try:
+                deadline = time.monotonic() + 20
+                while True:
+                    if server.poll() is not None or time.monotonic() > deadline:
+                        raise RuntimeError('Isolated Next server did not start')
+                    try:
+                        with urlopen(f'{base}/favicon.ico', timeout=2):
+                            break
+                    except URLError as error:
+                        if getattr(error, 'code', None) == 404:
+                            break
+                        time.sleep(.25)
+                    except TimeoutError:
+                        pass
+                with sync_playwright() as playwright:
+                    opts = {}
+                    if os.environ.get('TEST_CHROMIUM_EXECUTABLE'):
+                        opts['executable_path'] = os.environ['TEST_CHROMIUM_EXECUTABLE']
+                    with playwright.chromium.launch(**opts) as browser:
+                        for locale in ('en', 'ar'):
+                            text = json.loads((frontend / 'messages' / f'{locale}.json').read_text())
+                            for width in (390, 1280):
+                                page = browser.new_page(viewport={'width': width, 'height': 850})
+                                home = page.goto(f'{base}/{locale}', wait_until='domcontentloaded', timeout=55_000)
+                                assert home.status == 200, (locale, width, home.status)
+                                assert page.locator('h1').inner_text() == text['hero']['title']
+                                assert page.get_by_text(text['services']['empty'], exact=True).is_visible()
+                                pricing = page.goto(f'{base}/{locale}/pricing', wait_until='domcontentloaded', timeout=55_000)
+                                assert pricing.status == 200, (locale, width, pricing.status)
+                                plans = page.locator('#plans')
+                                assert plans.get_by_role('heading', name=text['pricing']['plans']['title'], exact=True).is_visible()
+                                for plan in ('subLocal', 'subIntl'):
+                                    assert plans.get_by_text(text['pricing']['plans'][plan]['price'], exact=True).is_visible()
+                                print(f'{locale} {width}: homepage fallback and local pricing content passed', flush=True)
+                                page.close()
+                assert {'/api/v1/services', '/api/v1/staff'}.issubset(Fixture.paths), Fixture.paths
+            except Exception:
+                log.seek(0)
+                print(log.read())
+                raise
+            finally:
+                server.terminate()
+                try:
+                    server.wait(timeout=5)
+                except subprocess.TimeoutExpired:
+                    server.kill()
+                    server.wait()
+                Fixture.release.set()
+                backend.shutdown()
+                thread.join(timeout=3)
+
+
+if __name__ == '__main__':
+    main()
