@@ -11,7 +11,7 @@ from urllib.error import URLError
 from urllib.request import urlopen
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 
 
 class Fixture(BaseHTTPRequestHandler):
@@ -72,9 +72,10 @@ def main():
                                 pricing = page.goto(f'{base}/{locale}/pricing', wait_until='domcontentloaded', timeout=55_000)
                                 assert pricing.status == 200, (locale, width, pricing.status)
                                 plans = page.locator('#plans')
-                                assert plans.get_by_role('heading', name=text['pricing']['plans']['title'], exact=True).is_visible()
+                                # The streamed section can arrive after DOMContentLoaded.
+                                expect(plans.get_by_role('heading', name=text['pricing']['plans']['title'], exact=True)).to_be_visible(timeout=10000)
                                 for plan in ('subLocal', 'subIntl'):
-                                    assert plans.get_by_text(text['pricing']['plans'][plan]['price'], exact=True).is_visible()
+                                    expect(plans.get_by_text(text['pricing']['plans'][plan]['price'], exact=True)).to_be_visible(timeout=10000)
                                 print(f'{locale} {width}: homepage fallback and local pricing content passed', flush=True)
                                 page.close()
                 assert {'/api/v1/services', '/api/v1/staff'}.issubset(Fixture.paths), Fixture.paths
