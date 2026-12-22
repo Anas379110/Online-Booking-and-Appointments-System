@@ -1,4 +1,5 @@
 import {API_BASE, sessionToken} from './session';
+import {getPublicJson} from './public-json';
 
 export interface Service {
   id: string;
@@ -61,14 +62,8 @@ export interface AdminOverview {
   paidCents: number;
 }
 
-async function get<T>(path: string): Promise<T | null> {
-  try {
-    const res = await fetch(`${API_BASE}${path}`, {cache: 'no-store'});
-    if (!res.ok) return null;
-    return (await res.json()) as T;
-  } catch {
-    return null;
-  }
+function get<T>(path: string): Promise<T | null> {
+  return getPublicJson<T>(`${API_BASE}${path}`);
 }
 
 async function authedGet<T>(path: string): Promise<T | null> {
