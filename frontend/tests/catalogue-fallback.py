@@ -7,7 +7,7 @@ import subprocess
 import tempfile
 import threading
 import time
-from urllib.error import URLError
+from urllib.error import HTTPError, URLError
 from urllib.request import urlopen
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
@@ -15,16 +15,25 @@ from playwright.sync_api import expect, sync_playwright
 
 
 class Fixture(BaseHTTPRequestHandler):
-    paths = set()
+    paths = []
     release = threading.Event()
 
     def do_GET(self):
-        self.paths.add(self.path)
+        self.paths.append(self.path)
         # Keep the socket open without sending even HTTP headers until the test ends.
         self.release.wait()
 
     def log_message(self, *_):
         pass
+
+
+
+def check_process_health(base):
+    with urlopen(f'{base}/api/healthz', timeout=5) as health:
+        assert health.status == 200
+        assert health.url == f'{base}/api/healthz', health.url
+        assert health.headers.get('Cache-Control') == 'no-store'
+        assert json.load(health) == {'status': 'ok'}
 
 
 def main():
@@ -48,14 +57,14 @@ def main():
                     if server.poll() is not None or time.monotonic() > deadline:
                         raise RuntimeError('Isolated Next server did not start')
                     try:
-                        with urlopen(f'{base}/favicon.ico', timeout=2):
-                            break
-                    except URLError as error:
-                        if getattr(error, 'code', None) == 404:
-                            break
+                        check_process_health(base)
+                        break
+                    except HTTPError as error:
+                        raise AssertionError(f'Expected direct frontend health response, got HTTP {error.code}') from error
+                    except (URLError, TimeoutError):
                         time.sleep(.25)
-                    except TimeoutError:
-                        pass
+                assert not Fixture.paths, Fixture.paths
+                print('Frontend process health passed without contacting catalogue', flush=True)
                 with sync_playwright() as playwright:
                     opts = {}
                     if os.environ.get('TEST_CHROMIUM_EXECUTABLE'):
@@ -79,6 +88,10 @@ def main():
                                 print(f'{locale} {width}: homepage fallback and local pricing content passed', flush=True)
                                 page.close()
                 assert {'/api/v1/services', '/api/v1/staff'}.issubset(Fixture.paths), Fixture.paths
+                observed_calls = list(Fixture.paths)
+                check_process_health(base)
+                assert Fixture.paths == observed_calls, Fixture.paths
+                print('Frontend process health still passed while catalogue sockets were stalled', flush=True)
             except Exception:
                 log.seek(0)
                 print(log.read())
