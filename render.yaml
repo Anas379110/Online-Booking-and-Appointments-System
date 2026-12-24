@@ -54,7 +54,7 @@ services:
     plan: free
     buildCommand: npm ci && npm run build
     startCommand: npm start
-    healthCheckPath: /en
+    healthCheckPath: /api/healthz
     envVars:
       - key: BOOKING_API_URL
         value: https://booking-api-4dkv.onrender.com/api/v1
