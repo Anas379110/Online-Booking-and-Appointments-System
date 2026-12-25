@@ -75,7 +75,7 @@ def main():
             assert not Catalogue.calls
             with sync_playwright() as p:
                 launch = {'executable_path': os.environ['TEST_CHROMIUM_EXECUTABLE']} if os.environ.get('TEST_CHROMIUM_EXECUTABLE') else {}
-                browser = p.chromium.launch(**launch)
+                browser = p.chromium.launch(headless=not bool(os.environ.get('RIMAL_TEST_HEADFUL')), **launch)
                 for locale in ('en', 'ar'):
                     messages = json.loads((frontend / 'messages' / f'{locale}.json').read_text())
                     values = [SERVICE['nameAr' if locale == 'ar' else 'name'], MEMBER['nameAr' if locale == 'ar' else 'name']]
@@ -102,7 +102,10 @@ def main():
                                         expect(page.get_by_text(text, exact=True)).to_have_count(0)
                             assert sorted(Catalogue.calls[before:]) == sorted(endpoints), (scenario, Catalogue.calls[before:])
                             assert not errors, errors
-                            assert page.evaluate('document.documentElement.scrollWidth') == width
+                            metrics = page.evaluate('({viewport: innerWidth, content: document.documentElement.clientWidth, scroll: document.documentElement.scrollWidth})')
+                            assert metrics['viewport'] == width, (locale, width, scenario, metrics)
+                            # A non-overlay scrollbar can reduce clientWidth below innerWidth.
+                            assert metrics['scroll'] <= metrics['content'], (locale, width, scenario, metrics)
                             if proof and scenario == 'services-failed':
                                 heading = page.get_by_role('heading', name=messages['sections']['services'], exact=True)
                                 heading.locator('xpath=../..').screenshot(path=f'{proof}/{locale}-{width}.png', animations='disabled')
