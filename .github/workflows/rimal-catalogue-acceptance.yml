@@ -1,0 +1,37 @@
+name: Rimal catalogue state acceptance
+on:
+  push:
+    branches: ['fix/home-catalogue-state']
+permissions:
+  contents: read
+jobs:
+  catalogue-state:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify checked-out revision
+        run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Build and verify catalogue states and process health
+        shell: bash
+        env:
+          NEXT_TELEMETRY_DISABLED: '1'
+          BOOKING_API_URL: http://127.0.0.1:1/api/v1
+        run: |
+          set -euo pipefail
+          scratch="$(mktemp -d)"
+          git archive HEAD frontend | tar -x -C "$scratch" --exclude='frontend/.next'
+          cd "$scratch/frontend"
+          npm ci
+          npm run build
+          npm run typecheck
+          python -m pip install playwright==1.66.0
+          python -m playwright install --with-deps chromium
+          python tests/home-catalogue-state.py
+          python tests/frontend-process-health.py
