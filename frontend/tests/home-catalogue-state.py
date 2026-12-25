@@ -80,7 +80,7 @@ def main():
                     messages = json.loads((frontend / 'messages' / f'{locale}.json').read_text())
                     values = [SERVICE['nameAr' if locale == 'ar' else 'name'], MEMBER['nameAr' if locale == 'ar' else 'name']]
                     empties = [messages['services']['empty'], messages['team']['empty']]
-                    for width in (390, 1280):
+                    for width in (320, 390, 1280):
                         for scenario, responses in scenarios.items():
                             Catalogue.responses = dict(zip(endpoints, responses))
                             before = len(Catalogue.calls)
@@ -106,7 +106,14 @@ def main():
                             assert metrics['viewport'] == width, (locale, width, scenario, metrics)
                             # A non-overlay scrollbar can reduce clientWidth below innerWidth.
                             assert metrics['scroll'] <= metrics['content'], (locale, width, scenario, metrics)
+                            nav = page.locator('header nav')
+                            for label in (messages['nav']['login'], 'English' if locale == 'ar' else 'العربية'):
+                                control = nav.get_by_role('link', name=label, exact=True)
+                                expect(control).to_be_visible()
+                                box = control.bounding_box()
+                                assert box and box['x'] >= 0 and box['x'] + box['width'] <= metrics['viewport'], (locale, width, scenario, label, box, metrics)
                             if proof and scenario == 'services-failed':
+                                page.locator('header').screenshot(path=f'{proof}/header-{locale}-{width}.png', animations='disabled')
                                 heading = page.get_by_role('heading', name=messages['sections']['services'], exact=True)
                                 heading.locator('xpath=../..').screenshot(path=f'{proof}/{locale}-{width}.png', animations='disabled')
                             page.close()

@@ -34,13 +34,13 @@ export default async function LocaleLayout({
       <body className={`${cairo.variable} font-souk min-h-screen flex flex-col antialiased`}>
         <NextIntlClientProvider messages={messages}>
           <header className="bg-souk-emerald text-souk-ivory sticky top-0 z-40 shadow-[0_2px_20px_rgba(8,66,56,0.35)]">
-            <div className="max-w-6xl mx-auto px-4 py-3 sm:py-4 flex items-center justify-between gap-3">
+            <div className="max-w-6xl mx-auto px-4 py-3 sm:py-4 flex flex-wrap items-center justify-between gap-3 sm:flex-nowrap">
               <Link href="/" className="flex items-baseline gap-3 group">
                 <span aria-hidden className="self-center w-3 h-3 rounded-full bg-souk-amber shadow-[0_0_0_4px_rgba(201,138,45,0.25)]" />
                 <span className="text-xl sm:text-2xl font-black tracking-tight whitespace-nowrap group-hover:text-souk-sand transition-colors">{t('brand')}</span>
                 <span className="text-sm text-souk-sand hidden sm:inline font-semibold">{t('tagline')}</span>
               </Link>
-              <nav className="flex items-center gap-2.5 sm:gap-6 text-[13px] sm:text-sm font-bold">
+              <nav className="flex max-w-full flex-wrap items-center gap-2.5 sm:flex-nowrap sm:gap-6 text-[13px] sm:text-sm font-bold">
                 <Link href="/" className="hidden sm:inline hover:text-souk-sand transition-colors">{t('nav.home')}</Link>
                 <Link href="/book" className="hidden sm:inline whitespace-nowrap hover:text-souk-sand transition-colors">{t('nav.book')}</Link>
                 <Link href="/memberships" className="hidden sm:inline whitespace-nowrap hover:text-souk-sand transition-colors">{t('nav.memberships')}</Link>
