@@ -47,15 +47,20 @@
       }
     ]
   },
+  "catalogue": {
+    "retryHint": "Refresh the page to try again."
+  },
   "services": {
     "minutes": "min",
     "book": "Book",
     "free": "Free",
     "currency": "USD",
-    "empty": "No services available right now"
+    "empty": "No services available right now",
+    "unavailable": "We couldn’t load the service list"
   },
   "team": {
-    "empty": "Team profiles are being prepared"
+    "empty": "Team profiles are being prepared",
+    "unavailable": "We couldn’t load team profiles"
   },
   "booking": {
     "title": "Book a visit",

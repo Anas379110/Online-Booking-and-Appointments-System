@@ -89,7 +89,10 @@ export default async function HomePage({params}: {params: Promise<{locale: strin
             ))}
           </div>
         ) : (
-          <EmptyState title={t('services.empty')} hint="" />
+          <EmptyState
+            title={t(services === null ? 'services.unavailable' : 'services.empty')}
+            hint={services === null ? t('catalogue.retryHint') : ''}
+          />
         )}
       </section>
 
@@ -126,7 +129,10 @@ export default async function HomePage({params}: {params: Promise<{locale: strin
             ))}
           </div>
         ) : (
-          <EmptyState title={t('team.empty')} hint="" />
+          <EmptyState
+            title={t(staff === null ? 'team.unavailable' : 'team.empty')}
+            hint={staff === null ? t('catalogue.retryHint') : ''}
+          />
         )}
       </section>
 
